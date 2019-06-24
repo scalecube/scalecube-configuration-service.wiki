@@ -124,9 +124,11 @@ sig|Description
 2|Stream closed with failure
 3|Stream was cancelled (closed) due to the consumer request
 
-## RSocket request / responce / error structure relates to WebSockets and quite similiar to it:
+## RSocket 
+Request / Responce / Failure structure relates to WebSockets and quite similiar to it:
 
 **Request**
+```javascript
 {
     "metadata": {
         "q": "/configuration/createRepository"
@@ -136,17 +138,18 @@ sig|Description
         "repository": "REPO-NAME"
     }
 }
-
+```
 **Successful Response**
+```javascript
 {
     "data":{},
     "metadata":{
                  "q":"/configuration/createRepository"
     }
 }
-
+```
 **Response With Failure**
-
+```javascript
 {
     "data": {
 		"errorCode": 500,
@@ -156,6 +159,7 @@ sig|Description
 		"q": "/io.scalecube.services.error/500"
     }
 }
+```
 
 # <a name="configurationServiceAPI"></a>Configuration Service API
 ## createRepository
