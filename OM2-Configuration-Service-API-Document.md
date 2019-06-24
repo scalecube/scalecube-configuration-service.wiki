@@ -164,10 +164,11 @@ Request / Responce / Failure structure relates to WebSockets and quite similiar 
 All the connectivity is done via HTTP`S`.
 Below is to be set for using this protocol properly:
  
-"endpoint url": host address/method. 
-"method": POST
-"headers": Content-Type application/json
-"body": request body.
+* "endpoint url": host address/method. 
+* "method": POST
+* "headers": Content-Type application/json
+* "body": request body
+
 **Request**
 ```javascript
 POST /configuration/createRepository
