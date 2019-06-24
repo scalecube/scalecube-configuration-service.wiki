@@ -42,7 +42,7 @@ How to connect via **HTTP** will be listed below
 
 ## <a name="GeneralSpecs"></a>General Specifications
 
-## WebSockets
+### WebSockets
 
 **Request Parameters**  
 
@@ -124,7 +124,7 @@ sig|Description
 2|Stream closed with failure
 3|Stream was cancelled (closed) due to the consumer request
 
-## RSocket 
+### RSocket 
 Request / Responce / Failure structure relates to WebSockets and quite similiar to it:
 
 **Request**
@@ -160,7 +160,7 @@ Request / Responce / Failure structure relates to WebSockets and quite similiar 
     }
 }
 ```
-## HTTP
+### HTTP
 All the connectivity is done via HTTP`S`.
 Below is to be set for using this protocol properly:
  
