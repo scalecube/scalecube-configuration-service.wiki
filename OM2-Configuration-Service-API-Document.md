@@ -160,6 +160,44 @@ Request / Responce / Failure structure relates to WebSockets and quite similiar 
     }
 }
 ```
+## HTTP
+All the connectivity is done via HTTP`S`.
+Below is to be set for using this protocol properly:
+ 
+"endpoint url": host address/method. 
+"method": POST
+"headers": Content-Type application/json
+"body": request body.
+**Request**
+```javascript
+POST /configuration/createRepository
+Content-Type: application/json
+Host: https://configuration-service-http.genesis.om2.com
+{"apiKey": "API-KEY", "repository": "REPO-NAME"}
+
+```
+**Successful Response**
+```javascript
+HTTP/1.1 200
+status: 200
+Date: Tue, 21 May 2019 12:38:14 GMT
+Content-Type text/plain; charset=utf-8
+content-length: 2
+Connection: keep-alive
+Vary Accept-Encoding
+{}
+```
+**Response With Failure**
+```javascript
+HTTP/1.1 500
+status: 500
+Date: Tue, 21 May 2019 12:40:47 GMT
+Content-Type text/plain; charset=utf-8
+content-length: 77
+Connection: keep-alive
+Vary Accept-Encoding
+{"errorCode":500,"errorMessage":"Repository with name: 'REPO-NAME' already exists"}
+```
 
 # <a name="configurationServiceAPI"></a>Configuration Service API
 ## createRepository
