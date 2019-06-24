@@ -90,7 +90,7 @@ The response will always include the below parameters:
 Parameter|Description
 ---|---
 sig|signal will be equal to "2" 
-q|always `/io.scalecube.services.error/`500`, which is internal by the default (handled by Scalecube)
+q|always /io.scalecube.services.error/`500`, which is internal by the default (handled by Scalecube)
 sid|from request 
 d|data that contain errorCode:`500` and related errorMessage
 
@@ -261,6 +261,234 @@ Code|Message
 ```javascript
 {
 	"q":"/configuration/createEntry",
+	"sid":1,
+	"d":{}
+}
+```
+
+**Failure Response**
+```javascript
+{
+	"sig":2,
+	"q":"/io.scalecube.services.error/500",
+	"sid":1,
+	"d":{
+		   
+	}
+}
+```
+</details>
+
+## readEntry
+
+API-description
+
+
+Endpoint: `/configuration/readEntry`
+
+**Request Parameters**
+
+Parameter|	Type|	Description
+---|---|---
+userId|	String|	Reference data only which is not being used in the exchange
+OrderType|Enum|Order type Limit or Market
+OrderSide|Enum|Order side Buy or Sell
+instrument|String|Instrument identifier
+quantity|Decimal|Order quantity
+price `optional`|Decimal|The price of the Limit order. For Market order this will not be sent.
+
+**Response Parameters**
+
+Parameter|	Type|	Description
+---|---|---
+orderId|Long|	Exchange Order ID
+orderStatus|String|Order status: Pending
+
+**Error Codes**
+
+Code|Message
+---|---
+1000|`Missing fields: [Fieldname]`
+1001|`Order must contain a positive quantity` or   <br>`Market order must not specify price` or <br>`Limit order must contain a positive price` or<br>`Wrong orderType` or<br>`Wrong side`
+1002|`brokerOrderId is already in use`
+1003|`Market is closed`
+1004|`Instrument trading is not allowed` 
+1005|`Price precision is[PricePrecision]` or<br> `Quantity precision is[QuantityPrecision]`
+1006|`Minimum order quantity is [MinOrderQuantity]` or<br>`Maximum order quantity is [MaxOrderQuantity]`
+1010|`Instrument [Instrument] not found`
+
+
+<details>
+<summary><b>Samples</b></summary>  
+
+**Request**  
+
+```javascript
+{
+	"q":"/configuration/readEntry",
+	"sid": 1,
+	"d":{
+		   
+	}
+}
+```
+
+**Success Response**
+```javascript
+{
+	"q":"/configuration/readEntry",
+	"sid":1,
+	"d":{}
+}
+```
+
+**Failure Response**
+```javascript
+{
+	"sig":2,
+	"q":"/io.scalecube.services.error/500",
+	"sid":1,
+	"d":{
+		   
+	}
+}
+```
+</details>
+
+## readList
+
+API-description
+
+
+Endpoint: `/configuration/readList`
+
+**Request Parameters**
+
+Parameter|	Type|	Description
+---|---|---
+userId|	String|	Reference data only which is not being used in the exchange
+OrderType|Enum|Order type Limit or Market
+OrderSide|Enum|Order side Buy or Sell
+instrument|String|Instrument identifier
+quantity|Decimal|Order quantity
+price `optional`|Decimal|The price of the Limit order. For Market order this will not be sent.
+
+**Response Parameters**
+
+Parameter|	Type|	Description
+---|---|---
+orderId|Long|	Exchange Order ID
+orderStatus|String|Order status: Pending
+
+**Error Codes**
+
+Code|Message
+---|---
+1000|`Missing fields: [Fieldname]`
+1001|`Order must contain a positive quantity` or   <br>`Market order must not specify price` or <br>`Limit order must contain a positive price` or<br>`Wrong orderType` or<br>`Wrong side`
+1002|`brokerOrderId is already in use`
+1003|`Market is closed`
+1004|`Instrument trading is not allowed` 
+1005|`Price precision is[PricePrecision]` or<br> `Quantity precision is[QuantityPrecision]`
+1006|`Minimum order quantity is [MinOrderQuantity]` or<br>`Maximum order quantity is [MaxOrderQuantity]`
+1010|`Instrument [Instrument] not found`
+
+
+<details>
+<summary><b>Samples</b></summary>  
+
+**Request**  
+
+```javascript
+{
+	"q":"/configuration/readList",
+	"sid": 1,
+	"d":{
+		   
+	}
+}
+```
+
+**Success Response**
+```javascript
+{
+	"q":"/configuration/readList",
+	"sid":1,
+	"d":{}
+}
+```
+
+**Failure Response**
+```javascript
+{
+	"sig":2,
+	"q":"/io.scalecube.services.error/500",
+	"sid":1,
+	"d":{
+		   
+	}
+}
+```
+</details>
+
+## deleteEntry
+
+API-description
+
+
+Endpoint: `/configuration/deleteEntry`
+
+**Request Parameters**
+
+Parameter|	Type|	Description
+---|---|---
+userId|	String|	Reference data only which is not being used in the exchange
+OrderType|Enum|Order type Limit or Market
+OrderSide|Enum|Order side Buy or Sell
+instrument|String|Instrument identifier
+quantity|Decimal|Order quantity
+price `optional`|Decimal|The price of the Limit order. For Market order this will not be sent.
+
+**Response Parameters**
+
+Parameter|	Type|	Description
+---|---|---
+orderId|Long|	Exchange Order ID
+orderStatus|String|Order status: Pending
+
+**Error Codes**
+
+Code|Message
+---|---
+1000|`Missing fields: [Fieldname]`
+1001|`Order must contain a positive quantity` or   <br>`Market order must not specify price` or <br>`Limit order must contain a positive price` or<br>`Wrong orderType` or<br>`Wrong side`
+1002|`brokerOrderId is already in use`
+1003|`Market is closed`
+1004|`Instrument trading is not allowed` 
+1005|`Price precision is[PricePrecision]` or<br> `Quantity precision is[QuantityPrecision]`
+1006|`Minimum order quantity is [MinOrderQuantity]` or<br>`Maximum order quantity is [MaxOrderQuantity]`
+1010|`Instrument [Instrument] not found`
+
+
+<details>
+<summary><b>Samples</b></summary>  
+
+**Request**  
+
+```javascript
+{
+	"q":"/configuration/deleteEntry",
+	"sid": 1,
+	"d":{
+		   
+	}
+}
+```
+
+**Success Response**
+```javascript
+{
+	"q":"/configuration/deleteEntry",
 	"sid":1,
 	"d":{}
 }
