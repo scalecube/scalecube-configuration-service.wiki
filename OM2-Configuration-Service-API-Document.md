@@ -1,8 +1,8 @@
 ## Table of Contents
 - [Introduction](#Introduction)
   - [General Specifications](#GeneralSpecs)
-  **  [WebSockets](#WebSockets)
-  **  [HTTP](#HTTP)
+     -  [WebSockets](#WebSockets)
+     -  [HTTP](#HTTP)
 - [Configuration service API](#configurationServiceAPI)
   - [createRepository](#createRepository)
   - [createEntry](#createEntry)
