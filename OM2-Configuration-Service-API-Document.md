@@ -16,8 +16,8 @@ The underlying technology used is [Scalecube](http://scalecube.io/) a Novel Open
 
 Configuration service API supports a few connection protocols: 
 * **WebSockets** 
-* **HTTP**
 * **RSocket** 
+* **HTTP**
 
 Highest throughput and lowest latency are achieved by using WebSockets
   
@@ -106,8 +106,7 @@ d|data that contain errorCode:`500` and related errorMessage
      } 
 } 
 ```
-
-**Manual Stream Closure (`OPTIONAL` since all the streams are short-living thus can't be performed)**  
+**Manual Stream Closure** (`OPTIONAL` since all the streams are short-living thus can't be performed) 
 In order to close active stream need to send a `cancel` message with `sig:3` and `sid` with the related stream id to be closed.
 
 ```javascript
@@ -125,6 +124,38 @@ sig|Description
 2|Stream closed with failure
 3|Stream was cancelled (closed) due to the consumer request
 
+## RSocket request / responce / error structure relates to WebSockets and quite similiar to it:
+
+**Request**
+{
+    "metadata": {
+        "q": "/configuration/createRepository"
+    },
+    "data": {
+        "apiKey": "API-KEY",
+        "repository": "REPO-NAME"
+    }
+}
+
+**Successful Response**
+{
+    "data":{},
+    "metadata":{
+                 "q":"/configuration/createRepository"
+    }
+}
+
+**Response With Failure**
+
+{
+    "data": {
+		"errorCode": 500,
+		"errorMessage": "Repository with name: 'REPO-NAME' already exists"
+    },
+    "metadata": {
+		"q": "/io.scalecube.services.error/500"
+    }
+}
 
 # <a name="configurationServiceAPI"></a>Configuration Service API
 ## createRepository
