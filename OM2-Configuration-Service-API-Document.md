@@ -1,8 +1,8 @@
 ## Table of Contents
 - [Introduction](#Introduction)
   - [General Specifications](#GeneralSpecs)
-  - [WebSockets](#WebSockets)
-  - [HTTP](#HTTP)
+  * - [WebSockets](#WebSockets)
+  * - [HTTP](#HTTP)
 - [Configuration service API](#configurationServiceAPI)
   - [createRepository](#createRepository)
   - [createEntry](#createEntry)
@@ -44,7 +44,7 @@ How to connect via **HTTP** will be listed below
 
 ## <a name="GeneralSpecs"></a>General Specifications
 
-### <a name="GeneralSpecs"></a>General Specifications WebSockets
+### WebSockets
 
 **Request Parameters**  
 
