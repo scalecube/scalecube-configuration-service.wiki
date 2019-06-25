@@ -18,7 +18,7 @@ The underlying technology used is [Scalecube](http://scalecube.io/) a Novel Open
 
 Configuration service API supports a few connection protocols: 
 * **WebSockets** 
-* **RSocket** 
+* **RSocket** which is the part of WebSocket
 * **HTTP**
 
 Highest throughput and lowest latency are achieved by using WebSockets
@@ -205,8 +205,7 @@ Vary Accept-Encoding
 # <a name="configurationServiceAPI"></a>Configuration Service API
 ## createRepository
 
-API-description
-
+This operation enables to create the specified Repository for collecting and storing the relevant entries (metadata) and requires a write permission level granted for `Owner API key` role only
 
 Endpoint: `/configuration/createRepository`
 
@@ -214,35 +213,22 @@ Endpoint: `/configuration/createRepository`
 
 Parameter|	Type|	Description
 ---|---|---
-userId|	String|	Reference data only which is not being used in the exchange
-OrderType|Enum|Order type Limit or Market
-OrderSide|Enum|Order side Buy or Sell
-instrument|String|Instrument identifier
-quantity|Decimal|Order quantity
-price `optional`|Decimal|The price of the Limit order. For Market order this will not be sent.
+apiKey|	Object|	The requested API key (token) which assigned with a relevant role (permission level)
+repository|String|Specified name of the repository
 
 **Response Parameters**
 
 Parameter|	Type|	Description
 ---|---|---
-orderId|Long|	Exchange Order ID
-orderStatus|String|Order status: Pending
+{}|String|	Acknowledgment (empty string)
 
 **Error Codes**
 
 Code|Message
 ---|---
-1000|`Missing fields: [Fieldname]`
-1001|`Order must contain a positive quantity` or   <br>`Market order must not specify price` or <br>`Limit order must contain a positive price` or<br>`Wrong orderType` or<br>`Wrong side`
-1002|`brokerOrderId is already in use`
-1003|`Market is closed`
-1004|`Instrument trading is not allowed` 
-1005|`Price precision is[PricePrecision]` or<br> `Quantity precision is[QuantityPrecision]`
-1006|`Minimum order quantity is [MinOrderQuantity]` or<br>`Maximum order quantity is [MaxOrderQuantity]`
-1010|`Instrument [Instrument] not found`
-
-
+500|`invalid permission level for specified API key
 <details>
+
 <summary><b>Samples</b></summary>  
 
 **Request**  
@@ -252,7 +238,8 @@ Code|Message
 	"q":"/configuration/createRepository",
 	"sid": 1,
 	"d":{
-		   
+	        "apiKey": "API-KEY",
+                "repository": "REPO-NAME"   
 	}
 }
 ```
@@ -273,7 +260,8 @@ Code|Message
 	"q":"/io.scalecube.services.error/500",
 	"sid":1,
 	"d":{
-		   
+		"errorCode":500,
+                "errorMessage":"Permission denied"   
 	}
 }
 ```
@@ -281,8 +269,7 @@ Code|Message
 
 ## createEntry
 
-API-description
-
+This operation enables to save either to update (edit) a specific entry (metadata setting(s)) applying the related key in the relevant Repository. This method requires a write level permission granted for managers' `API keys` with related roles `Owner` either `Admin` only. Upon the specified setting(s) was (were) saved then each could be updated i.e. overwritten by the common method applying the related key.
 
 Endpoint: `/configuration/createEntry`
 
@@ -290,35 +277,24 @@ Endpoint: `/configuration/createEntry`
 
 Parameter|	Type|	Description
 ---|---|---
-userId|	String|	Reference data only which is not being used in the exchange
-OrderType|Enum|Order type Limit or Market
-OrderSide|Enum|Order side Buy or Sell
-instrument|String|Instrument identifier
-quantity|Decimal|Order quantity
-price `optional`|Decimal|The price of the Limit order. For Market order this will not be sent.
+apiKey|	Object|	The requested API key (token) which assigned with a relevant role (permission level)
+repository|String| Specified name of the repository
+key|String|Specified key name for relevant configuration settings (objects) in the repository
+value|JsonNode|Specified node of settings (objects) to be stored either updated in the related repository
 
 **Response Parameters**
 
 Parameter|	Type|	Description
 ---|---|---
-orderId|Long|	Exchange Order ID
-orderStatus|String|Order status: Pending
+{}|String| Acknowledgment (empty string)
 
 **Error Codes**
 
 Code|Message
 ---|---
-1000|`Missing fields: [Fieldname]`
-1001|`Order must contain a positive quantity` or   <br>`Market order must not specify price` or <br>`Limit order must contain a positive price` or<br>`Wrong orderType` or<br>`Wrong side`
-1002|`brokerOrderId is already in use`
-1003|`Market is closed`
-1004|`Instrument trading is not allowed` 
-1005|`Price precision is[PricePrecision]` or<br> `Quantity precision is[QuantityPrecision]`
-1006|`Minimum order quantity is [MinOrderQuantity]` or<br>`Maximum order quantity is [MaxOrderQuantity]`
-1010|`Instrument [Instrument] not found`
-
-
+500|`invalid (non-existent) repository
 <details>
+
 <summary><b>Samples</b></summary>  
 
 **Request**  
@@ -328,7 +304,10 @@ Code|Message
 	"q":"/configuration/createEntry,
 	"sid": 1,
 	"d":{
-		   
+		"apiKey": "API-KEY",
+                "repository": "REPO-NAME",
+                "key": "KEY-NAME",
+                "value": "JSON-DATA"   
 	}
 }
 ```
@@ -349,7 +328,8 @@ Code|Message
 	"q":"/io.scalecube.services.error/500",
 	"sid":1,
 	"d":{
-		   
+		"errorCode":500,
+                "errorMessage":"repository: 'Name' not found"   
 	}
 }
 ```
