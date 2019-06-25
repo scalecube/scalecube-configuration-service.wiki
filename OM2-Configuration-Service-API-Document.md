@@ -6,6 +6,7 @@
 - [Configuration service API](#configurationServiceAPI)
   - [createRepository](#createRepository)
   - [createEntry](#createEntry)
+  - [updateEntry](#updateEntry)
   - [readEntry](#readEntry)
   - [readList](#readList)
   - [deleteEntry](#deleteEntry)
@@ -226,7 +227,7 @@ Parameter|	Type|	Description
 
 Code|Message
 ---|---
-500|`Permission denied (invalid permission level for specified API key)
+500|`Permission denied (invalid permission level for specified API key)`
 <details>
 
 <summary><b>Samples</b></summary>  
@@ -273,7 +274,7 @@ Code|Message
 
 ## createEntry
 
-This operation enables to save either to update (edit) a specific entry (metadata setting(s)) applying the related key in the relevant Repository. This method requires a write level permission granted for managers' `API keys` with related roles `Owner` either `Admin` only. Upon the specified setting(s) was (were) saved then each could be updated i.e. overwritten by the common method applying the related key.
+This operation enables to save a specific entry (metadata setting(s)) applying the related key in the relevant Repository. This method requires a write level permission granted for managers' `API keys` with related roles `Owner` either `Admin` only.
 
 Endpoint: `/configuration/createEntry`
 
@@ -284,7 +285,7 @@ Parameter|	Type|	Description
 apiKey|	Object|	The requested API key (token) which assigned with a relevant role (permission level)
 repository|String| Specified name of the repository
 key|String|Specified key name for relevant configuration settings (objects) in the repository
-value|JsonNode|Specified node of settings (objects) to be stored either updated in the related repository
+value|JsonNode|Specified node of settings (objects) to be stored in the related repository
 
 **Response Parameters**
 
@@ -296,7 +297,7 @@ Parameter|	Type|	Description
 
 Code|Message
 ---|---
-500|`repository: 'Name' not found (invalid repository)
+500|`repository: 'Name' not found (invalid repository)`
 <details>
 
 <summary><b>Samples</b></summary>  
@@ -338,6 +339,78 @@ Code|Message
 	"d":{
 		"errorCode":500,
                 "errorMessage":"repository: 'Name' not found"   
+	}
+}
+```
+</details>
+
+## updateEntry
+
+This operation enables to update (edit) a specific entry (metadata setting(s)) applying the related key in the relevant Repository. This method requires a write level permission granted for managers' `API keys` with related roles `Owner` either `Admin` only.
+
+Endpoint: `/configuration/updateEntry`
+
+**Request Parameters**
+
+Parameter|	Type|	Description
+---|---|---
+apiKey|	Object|	The requested API key (token) which assigned with a relevant role (permission level)
+repository|String| Specified name of the repository
+key|String|Specified key name for relevant configuration settings (objects) in the repository
+value|JsonNode|Specified node of settings (objects) to be updated in the related repository
+
+**Response Parameters**
+
+Parameter|	Type|	Description
+---|---|---
+{}|String| Acknowledgment (empty string)
+
+**Error Codes**
+
+Code|Message
+---|---
+500|`key: 'Name' not found (invalid key)`
+<details>
+
+<summary><b>Samples</b></summary>  
+
+**Request**  
+
+```javascript
+{
+	"q":"/configuration/updateEntry,
+	"sid": 1,
+	"d":{
+		"apiKey": "API-KEY",
+                "repository": "REPO-NAME",
+                "key": "KEY-NAME",
+                "value": "JSON-DATA"   
+	}
+}
+```
+
+**Success Response**
+```javascript
+{
+	"q":"/configuration/updateEntry",
+	"sid":1,
+	"d":{}
+        {
+        "sig":1,
+        "sid":1
+        }
+}
+```
+
+**Failure Response**
+```javascript
+{
+	"sig":2,
+	"q":"/io.scalecube.services.error/500",
+	"sid":1,
+	"d":{
+		"errorCode":500,
+                "errorMessage":"key: 'Name' not found"   
 	}
 }
 ```
