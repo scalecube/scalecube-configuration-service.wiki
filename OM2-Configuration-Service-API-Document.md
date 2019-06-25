@@ -226,7 +226,7 @@ Parameter|	Type|	Description
 
 Code|Message
 ---|---
-500|`invalid permission level for specified API key
+500|`Permission denied (invalid permission level for specified API key)
 <details>
 
 <summary><b>Samples</b></summary>  
@@ -250,6 +250,10 @@ Code|Message
 	"q":"/configuration/createRepository",
 	"sid":1,
 	"d":{}
+        {
+        "sig":1,
+        "sid":1
+        }
 }
 ```
 
@@ -292,7 +296,7 @@ Parameter|	Type|	Description
 
 Code|Message
 ---|---
-500|`invalid (non-existent) repository
+500|`repository: 'Name' not found (invalid repository)
 <details>
 
 <summary><b>Samples</b></summary>  
@@ -318,6 +322,10 @@ Code|Message
 	"q":"/configuration/createEntry",
 	"sid":1,
 	"d":{}
+        {
+        "sig":1,
+        "sid":1
+        }
 }
 ```
 
@@ -337,8 +345,7 @@ Code|Message
 
 ## readEntry
 
-API-description
-
+This operation enables to get specific entry (setting - single object) by retrieving a specified key from the relevant Repository. This method requires a read level permission which is granted for all related `API key` roles (`Owner | Admin | Member`)
 
 Endpoint: `/configuration/readEntry`
 
@@ -346,33 +353,24 @@ Endpoint: `/configuration/readEntry`
 
 Parameter|	Type|	Description
 ---|---|---
-userId|	String|	Reference data only which is not being used in the exchange
-OrderType|Enum|Order type Limit or Market
-OrderSide|Enum|Order side Buy or Sell
-instrument|String|Instrument identifier
-quantity|Decimal|Order quantity
-price `optional`|Decimal|The price of the Limit order. For Market order this will not be sent.
+apiKey|	Object|	The requested API key (token) which assigned with a relevant role (permission level)
+repository|String| Specified name of the repository
+key|String|Specified key name for relevant configuration settings (objects) in the repository
 
 **Response Parameters**
 
 Parameter|	Type|	Description
 ---|---|---
-orderId|Long|	Exchange Order ID
-orderStatus|String|Order status: Pending
+value|Object|Json of settings (object) stored in the repository
+key|String|Specified key name for relevant configuration setting (object) in the repository
 
 **Error Codes**
 
 Code|Message
 ---|---
-1000|`Missing fields: [Fieldname]`
-1001|`Order must contain a positive quantity` or   <br>`Market order must not specify price` or <br>`Limit order must contain a positive price` or<br>`Wrong orderType` or<br>`Wrong side`
-1002|`brokerOrderId is already in use`
-1003|`Market is closed`
-1004|`Instrument trading is not allowed` 
-1005|`Price precision is[PricePrecision]` or<br> `Quantity precision is[QuantityPrecision]`
-1006|`Minimum order quantity is [MinOrderQuantity]` or<br>`Maximum order quantity is [MaxOrderQuantity]`
-1010|`Instrument [Instrument] not found`
-
+500|`Please specify 'apiKey'`
+500|`Please specify 'repository'`
+500|`Please specify 'key'`
 
 <details>
 <summary><b>Samples</b></summary>  
@@ -384,8 +382,10 @@ Code|Message
 	"q":"/configuration/readEntry",
 	"sid": 1,
 	"d":{
-		   
-	}
+                "apiKey": "API-TOKEN",
+                "repository": "specifiedRepoName",
+                "key": "specifiedKeyName"
+        }
 }
 ```
 
@@ -394,7 +394,21 @@ Code|Message
 {
 	"q":"/configuration/readEntry",
 	"sid":1,
-	"d":{}
+	"d":{
+        "value": {
+                   "name": "Gold",
+                   "instrument": "XAU",
+                   "DecimalPrecision" : "2",
+                   "Rounding": "down"
+                 },
+        "key": "specifiedKeyName"
+        }
+    }
+
+    {
+         "sig":1,
+         "sid":1
+    }
 }
 ```
 
@@ -405,7 +419,8 @@ Code|Message
 	"q":"/io.scalecube.services.error/500",
 	"sid":1,
 	"d":{
-		   
+		"errorCode":500,
+                "errorMessage":"Please specify 'repository'"   
 	}
 }
 ```
@@ -413,8 +428,7 @@ Code|Message
 
 ## readList
 
-API-description
-
+This operation enables to get all entries (setting(s) - an array of objects) by retrieving all the keys from the relevant Repository. This method requires a read level permission which is granted for all related `API key` roles `(Owner | Admin | Member)`
 
 Endpoint: `/configuration/readList`
 
@@ -422,32 +436,22 @@ Endpoint: `/configuration/readList`
 
 Parameter|	Type|	Description
 ---|---|---
-userId|	String|	Reference data only which is not being used in the exchange
-OrderType|Enum|Order type Limit or Market
-OrderSide|Enum|Order side Buy or Sell
-instrument|String|Instrument identifier
-quantity|Decimal|Order quantity
-price `optional`|Decimal|The price of the Limit order. For Market order this will not be sent.
+apiKey|	Object|	The requested API key (token) which assigned with a relevant role (permission level)
+repository|String| Specified name of the repository
 
 **Response Parameters**
 
 Parameter|	Type|	Description
 ---|---|---
-orderId|Long|	Exchange Order ID
-orderStatus|String|Order status: Pending
+entries|Object[]|List of all entries from the relevant configuration settings in the repository (Array of Objects)
+value|Object|Json node of settings (objects) stored in the repository
+key|String|Specified key name for relevant configuration settings (objects) in the repository
 
 **Error Codes**
 
 Code|Message
 ---|---
-1000|`Missing fields: [Fieldname]`
-1001|`Order must contain a positive quantity` or   <br>`Market order must not specify price` or <br>`Limit order must contain a positive price` or<br>`Wrong orderType` or<br>`Wrong side`
-1002|`brokerOrderId is already in use`
-1003|`Market is closed`
-1004|`Instrument trading is not allowed` 
-1005|`Price precision is[PricePrecision]` or<br> `Quantity precision is[QuantityPrecision]`
-1006|`Minimum order quantity is [MinOrderQuantity]` or<br>`Maximum order quantity is [MaxOrderQuantity]`
-1010|`Instrument [Instrument] not found`
+500|`Token verification failed`
 
 
 <details>
@@ -460,8 +464,9 @@ Code|Message
 	"q":"/configuration/readList",
 	"sid": 1,
 	"d":{
-		   
-	}
+                 "apiKey": "API-KEY",
+                 "repository": "REPO-NAME"
+        }
 }
 ```
 
@@ -470,7 +475,48 @@ Code|Message
 {
 	"q":"/configuration/readList",
 	"sid":1,
-	"d":{}
+	"d":{
+               "entries": [
+                 {
+                   "value": {
+                              "instrumentInstance": {
+                              "name": "Bitcoin",
+                              "instrument": "BTC",
+                              "DecimalPrecision" : "2",
+                              "Rounding": "down"
+                   },
+                   "key": "specifiedKeyName"
+                   }
+                 },
+                 {
+                   "value": {
+                              "instrumentInstance": {
+                              "name": "Gold",
+                              "instrument": "XAU",
+                              "DecimalPrecision" : "2",
+                              "Rounding": "down"
+                   },
+                   "key": "specifiedKeyName2"
+                   }
+                 },
+                 {
+                   "value": {
+                              "instrumentInstance": {
+                              "name": "USOIL",
+                              "instrument": "OIL",
+                              "DecimalPrecision" : "2",
+                              "Rounding": "down"
+                   },
+                   "key": "specifiedKeyName3"
+                   }
+                 }
+                 ]
+             }
+    }
+    {
+        "sig":1,
+        "sid":1
+    }
 }
 ```
 
@@ -481,7 +527,8 @@ Code|Message
 	"q":"/io.scalecube.services.error/500",
 	"sid":1,
 	"d":{
-		   
+		 "errorCode":500,
+                 "errorMessage":"Token verification failed"   
 	}
 }
 ```
@@ -489,8 +536,7 @@ Code|Message
 
 ## deleteEntry
 
-API-description
-
+This operation enables to delete a specific entry (setting(s) - single object) which relates to relevant key in the Repository. This method requires a write level permission granted for managers' `API keys` with related roles `Owner` either `Admin` only
 
 Endpoint: `/configuration/deleteEntry`
 
@@ -498,33 +544,21 @@ Endpoint: `/configuration/deleteEntry`
 
 Parameter|	Type|	Description
 ---|---|---
-userId|	String|	Reference data only which is not being used in the exchange
-OrderType|Enum|Order type Limit or Market
-OrderSide|Enum|Order side Buy or Sell
-instrument|String|Instrument identifier
-quantity|Decimal|Order quantity
-price `optional`|Decimal|The price of the Limit order. For Market order this will not be sent.
+apiKey|	Object|	The requested API key (token) which assigned with a relevant role (permission level)
+repository|String| Specified name of the repository
+key|String|Specified key name for relevant configuration settings (objects) in the repository
 
 **Response Parameters**
 
-Parameter|	Type|	Description
+Parameter|Type|	Description
 ---|---|---
-orderId|Long|	Exchange Order ID
-orderStatus|String|Order status: Pending
+{}|String| Acknowledgment (empty string)
 
 **Error Codes**
 
 Code|Message
 ---|---
-1000|`Missing fields: [Fieldname]`
-1001|`Order must contain a positive quantity` or   <br>`Market order must not specify price` or <br>`Limit order must contain a positive price` or<br>`Wrong orderType` or<br>`Wrong side`
-1002|`brokerOrderId is already in use`
-1003|`Market is closed`
-1004|`Instrument trading is not allowed` 
-1005|`Price precision is[PricePrecision]` or<br> `Quantity precision is[QuantityPrecision]`
-1006|`Minimum order quantity is [MinOrderQuantity]` or<br>`Maximum order quantity is [MaxOrderQuantity]`
-1010|`Instrument [Instrument] not found`
-
+500|`key:'Name' not found`
 
 <details>
 <summary><b>Samples</b></summary>  
@@ -536,7 +570,9 @@ Code|Message
 	"q":"/configuration/deleteEntry",
 	"sid": 1,
 	"d":{
-		   
+		"apiKey": "API-TOKEN",
+                "repository": "specifiedRepoName",
+                "key": "specifiedKeyName"   
 	}
 }
 ```
@@ -547,6 +583,10 @@ Code|Message
 	"q":"/configuration/deleteEntry",
 	"sid":1,
 	"d":{}
+    {
+        "sig":1,
+        "sid":1
+    }
 }
 ```
 
@@ -557,7 +597,8 @@ Code|Message
 	"q":"/io.scalecube.services.error/500",
 	"sid":1,
 	"d":{
-		   
+		"errorCode":500,
+                "errorMessage":"key:'Name' not found"   
 	}
 }
 ```
