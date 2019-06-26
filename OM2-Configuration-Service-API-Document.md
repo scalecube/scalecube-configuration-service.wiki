@@ -206,7 +206,8 @@ Vary Accept-Encoding
 # <a name="configurationServiceAPI"></a>Configuration Service API
 ## createRepository
 
-This operation enables to create the specified Repository for collecting and storing the relevant entries (metadata) and requires a write permission level granted for `Owner API key` role only
+This operation enables to create the specified Repository for collecting and storing the relevant entries.
+Allowed role: `Owner`.
 
 Endpoint: `/configuration/createRepository`
 
@@ -214,14 +215,9 @@ Endpoint: `/configuration/createRepository`
 
 Parameter|	Type|	Description
 ---|---|---
-apiKey|	Object|	The requested API key (token) which assigned with a relevant role (permission level)
-repository|String|Specified name of the repository
+apiKey|	String|The requested API key
+repository|String|Repository name 
 
-**Response Parameters**
-
-Parameter|	Type|	Description
----|---|---
-{}|String|	Acknowledgment (empty string)
 
 **Error Codes**
 
@@ -230,7 +226,7 @@ Code|Message
 500|`Permission denied (invalid permission level for specified API key)`
 <details>
 
-<summary><b>Samples</b></summary>  
+<summary><b>WS Samples</b></summary>  
 
 **Request**  
 
@@ -274,7 +270,8 @@ Code|Message
 
 ## createEntry
 
-This operation enables to save a specific entry (metadata setting(s)) applying the related key in the relevant Repository. This method requires a write level permission granted for managers' `API keys` with related roles `Owner` either `Admin` only.
+This operation enables to create new key/ value entry in the relevant Repository. 
+Allowed roles: `Owner` or `Admin`.
 
 Endpoint: `/configuration/createEntry`
 
@@ -282,16 +279,11 @@ Endpoint: `/configuration/createEntry`
 
 Parameter|	Type|	Description
 ---|---|---
-apiKey|	Object|	The requested API key (token) which assigned with a relevant role (permission level)
-repository|String| Specified name of the repository
-key|String|Specified key name for relevant configuration settings (objects) in the repository
-value|JsonNode|Specified node of settings (objects) to be stored in the related repository
+apiKey|	String|The requested API key
+repository|String|Repository name 
+key|String|Specified key name for the key/ value entry 
+value|Json|Specified value for the key/ value entry 
 
-**Response Parameters**
-
-Parameter|	Type|	Description
----|---|---
-{}|String| Acknowledgment (empty string)
 
 **Error Codes**
 
@@ -300,7 +292,7 @@ Code|Message
 500|`repository: 'Name' not found (invalid repository)`
 <details>
 
-<summary><b>Samples</b></summary>  
+<summary><b>WS Samples</b></summary>  
 
 **Request**  
 
@@ -346,7 +338,9 @@ Code|Message
 
 ## updateEntry
 
-This operation enables to update (edit) a specific entry (metadata setting(s)) applying the related key in the relevant Repository. This method requires a write level permission granted for managers' `API keys` with related roles `Owner` either `Admin` only.
+This operation enables to update a specific entry.
+Allowed roles: `Owner` or `Admin`.
+
 
 Endpoint: `/configuration/updateEntry`
 
@@ -354,16 +348,12 @@ Endpoint: `/configuration/updateEntry`
 
 Parameter|	Type|	Description
 ---|---|---
-apiKey|	Object|	The requested API key (token) which assigned with a relevant role (permission level)
-repository|String| Specified name of the repository
-key|String|Specified key name for relevant configuration settings (objects) in the repository
-value|JsonNode|Specified node of settings (objects) to be updated in the related repository
+apiKey|	String|The requested API key
+repository|String|Repository name 
+key|String|Specified key name for the key/ value entry 
+value|Json|Specified value for the key/ value entry 
 
-**Response Parameters**
 
-Parameter|	Type|	Description
----|---|---
-{}|String| Acknowledgment (empty string)
 
 **Error Codes**
 
@@ -372,7 +362,7 @@ Code|Message
 500|`key: 'Name' not found (invalid key)`
 <details>
 
-<summary><b>Samples</b></summary>  
+<summary><b>WS Samples</b></summary>  
 
 **Request**  
 
@@ -416,9 +406,77 @@ Code|Message
 ```
 </details>
 
+## deleteEntry
+
+This operation enables to delete a specific entry.
+Allowed roles: `Owner` or `Admin`.
+
+
+Endpoint: `/configuration/deleteEntry`
+
+**Request Parameters**
+
+Parameter|	Type|	Description
+---|---|---
+apiKey|	String|The requested API key
+repository|String|Repository name 
+key|String|Specified key name for the key/ value entry 
+
+**Error Codes**
+
+Code|Message
+---|---
+500|`key:'Name' not found`
+
+<details>
+<summary><b>WS Samples</b></summary>  
+
+**Request**  
+
+```javascript
+{
+	"q":"/configuration/deleteEntry",
+	"sid": 1,
+	"d":{
+		"apiKey": "API-TOKEN",
+                "repository": "specifiedRepoName",
+                "key": "specifiedKeyName"   
+	}
+}
+```
+
+**Success Response**
+```javascript
+{
+	"q":"/configuration/deleteEntry",
+	"sid":1,
+	"d":{}
+    {
+        "sig":1,
+        "sid":1
+    }
+}
+```
+
+**Failure Response**
+```javascript
+{
+	"sig":2,
+	"q":"/io.scalecube.services.error/500",
+	"sid":1,
+	"d":{
+		"errorCode":500,
+                "errorMessage":"key:'Name' not found"   
+	}
+}
+```
+</details>
+
 ## readEntry
 
-This operation enables to get specific entry (setting - single object) by retrieving a specified key from the relevant Repository. This method requires a read level permission which is granted for all related `API key` roles (`Owner | Admin | Member`)
+This operation enables to get a specific entry.
+Allowed roles: `Owner` or `Admin` or `Member`.
+
 
 Endpoint: `/configuration/readEntry`
 
@@ -426,16 +484,16 @@ Endpoint: `/configuration/readEntry`
 
 Parameter|	Type|	Description
 ---|---|---
-apiKey|	Object|	The requested API key (token) which assigned with a relevant role (permission level)
-repository|String| Specified name of the repository
-key|String|Specified key name for relevant configuration settings (objects) in the repository
+apiKey|	String|The requested API key
+repository|String|Repository name 
+key|String|Specified key name for the key/ value entry 
 
 **Response Parameters**
 
 Parameter|	Type|	Description
 ---|---|---
-value|Object|Json of settings (object) stored in the repository
-key|String|Specified key name for relevant configuration setting (object) in the repository
+value|Json|Specified value for the key/ value entry 
+key|String|Specified key name for the key/ value entry 
 
 **Error Codes**
 
@@ -501,7 +559,8 @@ Code|Message
 
 ## readList
 
-This operation enables to get all entries (setting(s) - an array of objects) by retrieving all the keys from the relevant Repository. This method requires a read level permission which is granted for all related `API key` roles `(Owner | Admin | Member)`
+This operation enables to get all entries for the required Repository. 
+Allowed roles: `Owner` or `Admin` or `Member`.
 
 Endpoint: `/configuration/readList`
 
@@ -509,16 +568,14 @@ Endpoint: `/configuration/readList`
 
 Parameter|	Type|	Description
 ---|---|---
-apiKey|	Object|	The requested API key (token) which assigned with a relevant role (permission level)
-repository|String| Specified name of the repository
+apiKey|	String|The requested API key
+repository|String|Repository name 
 
 **Response Parameters**
 
 Parameter|	Type|	Description
 ---|---|---
-entries|Object[]|List of all entries from the relevant configuration settings in the repository (Array of Objects)
-value|Object|Json node of settings (objects) stored in the repository
-key|String|Specified key name for relevant configuration settings (objects) in the repository
+entries|Json[]|List of all key/value entries in the repository (Array of Json)
 
 **Error Codes**
 
@@ -602,76 +659,6 @@ Code|Message
 	"d":{
 		 "errorCode":500,
                  "errorMessage":"Token verification failed"   
-	}
-}
-```
-</details>
-
-## deleteEntry
-
-This operation enables to delete a specific entry (setting(s) - single object) which relates to relevant key in the Repository. This method requires a write level permission granted for managers' `API keys` with related roles `Owner` either `Admin` only
-
-Endpoint: `/configuration/deleteEntry`
-
-**Request Parameters**
-
-Parameter|	Type|	Description
----|---|---
-apiKey|	Object|	The requested API key (token) which assigned with a relevant role (permission level)
-repository|String| Specified name of the repository
-key|String|Specified key name for relevant configuration settings (objects) in the repository
-
-**Response Parameters**
-
-Parameter|Type|	Description
----|---|---
-{}|String| Acknowledgment (empty string)
-
-**Error Codes**
-
-Code|Message
----|---
-500|`key:'Name' not found`
-
-<details>
-<summary><b>Samples</b></summary>  
-
-**Request**  
-
-```javascript
-{
-	"q":"/configuration/deleteEntry",
-	"sid": 1,
-	"d":{
-		"apiKey": "API-TOKEN",
-                "repository": "specifiedRepoName",
-                "key": "specifiedKeyName"   
-	}
-}
-```
-
-**Success Response**
-```javascript
-{
-	"q":"/configuration/deleteEntry",
-	"sid":1,
-	"d":{}
-    {
-        "sig":1,
-        "sid":1
-    }
-}
-```
-
-**Failure Response**
-```javascript
-{
-	"sig":2,
-	"q":"/io.scalecube.services.error/500",
-	"sid":1,
-	"d":{
-		"errorCode":500,
-                "errorMessage":"key:'Name' not found"   
 	}
 }
 ```
