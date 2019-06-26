@@ -7,9 +7,9 @@
   - [createRepository](#createRepository)
   - [createEntry](#createEntry)
   - [updateEntry](#updateEntry)
+  - [deleteEntry](#deleteEntry)
   - [readEntry](#readEntry)
   - [readList](#readList)
-  - [deleteEntry](#deleteEntry)
 
 
 # Introduction
@@ -504,7 +504,7 @@ Code|Message
 500|`Please specify 'key'`
 
 <details>
-<summary><b>Samples</b></summary>  
+<summary><b>WS Samples</b></summary>  
 
 **Request**  
 
@@ -585,7 +585,7 @@ Code|Message
 
 
 <details>
-<summary><b>Samples</b></summary>  
+<summary><b>WS Samples</b></summary>  
 
 **Request**  
 
