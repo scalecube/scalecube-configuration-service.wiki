@@ -45,7 +45,7 @@ How to connect via **HTTP** will be listed below
 
 ## <a name="GeneralSpecs"></a>General Specifications
 
-### Error Codes
+## Error Codes
 There is no specific error architecture implemented for the Service exceptions thus they are handled by **Scalecube** services and always be the default error code`500`. Thus below are listed all the related error messages which could be common with related methods (endpoints):
 
 **Error Codes**
