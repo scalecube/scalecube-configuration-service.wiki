@@ -3,6 +3,7 @@
   - [General Specifications](#GeneralSpecs)
      - [WebSockets](#WebSockets)
      - [HTTP](#HTTP)
+- [Error Codes](#errorCodes)
 - [Configuration service API](#configurationServiceAPI)
   - [createRepository](#createRepository)
   - [createEntry](#createEntry)
@@ -30,7 +31,6 @@ Within the `valid JSON` please be aware that:
 * System ignores any additional parameter that was sent on request body but was not specified in this document.
 * In case of the same multiple parameters (keys) sent with different values, the system will always use the last value provided.
 
-
 **Sandbox**
 * Navigate to [Scalecube Sandbox](http://scalecube.io/api-sandbox/app/index.html)
 * Set the transport (connection protocol) to be used for (RSocket either WebSocket)
@@ -44,6 +44,19 @@ Within the `valid JSON` please be aware that:
 How to connect via **HTTP** will be listed below
 
 ## <a name="GeneralSpecs"></a>General Specifications
+
+## Error Codes
+There is no specific error architecture implemented for the Service exceptions thus they are handled by **Scalecube** services and always be the default error code`500`. Thus below are listed all the related error messages which could be common with related methods (endpoints):
+
+**Error Codes**
+
+Code|Message
+---|---
+500|`Permission denied (invalid permission level for specified API key)`
+500|`Permission denied (invalid permission level for specified API key)`
+<details>
+
+
 
 ### WebSockets
 
@@ -87,13 +100,13 @@ All the streams are **short-living** thus additional response will be sent promp
 } 
 ```
 **Response With Failure**  
-There is no specific error architecture implemented for the Service exceptions thus they are handled by Scalecube services and always be the default error code`500`
+
 The response will always include the below parameters: 
 
 Parameter|Description
 ---|---
 sig|signal will be equal to "2" 
-q|always /io.scalecube.services.error/`500`, which is internal by the default (handled by Scalecube)
+q|always /io.scalecube.services.error/`500`
 sid|from request 
 d|data that contain errorCode:`500` and related errorMessage
 
@@ -219,12 +232,6 @@ apiKey|	String|The requested API key
 repository|String|Repository name 
 
 
-**Error Codes**
-
-Code|Message
----|---
-500|`Permission denied (invalid permission level for specified API key)`
-<details>
 
 <summary><b>WS Samples</b></summary>  
 
