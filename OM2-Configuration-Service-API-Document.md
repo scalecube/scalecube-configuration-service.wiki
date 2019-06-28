@@ -1,9 +1,10 @@
 ## Table of Contents
 - [Introduction](#Introduction)
   - [General Specifications](#GeneralSpecs)
-     - [WebSockets](#GeneralSpecs)
-     - [HTTP](#HTTP)
      - [Error Codes](#errorCodes)
+     - [WebSockets](#webSockets)
+     - [HTTP](#HTTP)
+     
 - [Configuration service API](#configurationServiceAPI)
   - [createRepository](#createRepository)
   - [createEntry](#createEntry)
@@ -55,7 +56,6 @@ Code|Message
 500|`Permission denied (invalid permission level for specified API key)`
 500|`Permission denied (invalid permission level for specified API key)`
 <details>
-
 
 
 ### WebSockets
