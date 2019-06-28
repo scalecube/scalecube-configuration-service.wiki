@@ -3,6 +3,7 @@
   - [General Specifications](#GeneralSpecs)
      - [WebSockets](#WebSockets)
      - [HTTP](#HTTP)
+     - [Error Codes](#errorCodes)
 - [Configuration service API](#configurationServiceAPI)
   - [createRepository](#createRepository)
   - [createEntry](#createEntry)
