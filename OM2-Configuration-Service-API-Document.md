@@ -1,7 +1,7 @@
 ## Table of Contents
 - [Introduction](#Introduction)
   - [General Specifications](#GeneralSpecs)
-     - [WebSockets](#WebSockets)
+     - [WebSockets](#GeneralSpecs)
      - [HTTP](#HTTP)
      - [Error Codes](#errorCodes)
 - [Configuration service API](#configurationServiceAPI)
