@@ -1,9 +1,9 @@
 ## Table of Contents
 - [Introduction](#Introduction)
   - [General Specifications](#GeneralSpecs)
-    - [Error Codes](##errorCodes)
-    - [WebSockets](##webSockets)
-    - [HTTP](##HTTP)
+    - [Error Codes](#errorCodes)
+    - [WebSockets](#webSockets)
+    - [HTTP](#HTTP)
      
 - [Configuration service API](#configurationServiceAPI)
   - [createRepository](#createRepository)
@@ -44,7 +44,7 @@ Within the `valid JSON` please be aware that:
 
 How to connect via **HTTP** will be listed below
 
-### Error Codes
+# Error Codes
 There is no specific error architecture implemented for the Service exceptions thus they are handled by **Scalecube** services and always be the default error code`500`. Thus below are listed all the related error messages which could be common with related methods (endpoints):
 
 **Error Codes**
@@ -55,7 +55,7 @@ Code|Message
 500|`Permission denied (invalid permission level for specified API key)`
 <details>
 
-### WebSockets
+# WebSockets
 
 **Request Parameters**  
 
