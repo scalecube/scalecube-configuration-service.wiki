@@ -57,7 +57,6 @@ Code|Message
 500|`Permission denied (invalid permission level for specified API key)`
 <details>
 
-
 ### WebSockets
 
 **Request Parameters**  
@@ -90,7 +89,6 @@ The response will always include the `q` and `sid` parameters from the request a
     "d":{}
 }
 ```
-
 All the streams are **short-living** thus additional response will be sent promptly upon stream closure with success, this message will include `sid` with request sid and `sig:1`.  
 
 ```javascript
