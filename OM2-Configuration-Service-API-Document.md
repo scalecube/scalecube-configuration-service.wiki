@@ -43,7 +43,7 @@ Within the `valid JSON` please be aware that:
 * Note: You can import few samples by clicking on Import icon and paste this sample [Json file](https://raw.githubusercontent.com/jivygroup/api-sandbox-data/master/configurationService.json) url
 
 How to connect via **HTTP** will be listed below
-
+## <a name="GeneralSpecs"></a>General Specifications
 # Error Codes
 There is no specific error architecture implemented for the Service exceptions thus they are handled by **Scalecube** services and always be the default error code`500`. Thus below are listed all the related error messages which could be common with related methods (endpoints):
 
@@ -136,7 +136,7 @@ sig|Description
 2|Stream closed with failure
 3|Stream was cancelled (closed) due to the consumer request
 
-### RSocket 
+# RSocket 
 Request / Responce / Failure structure relates to WebSockets and quite similiar to it:
 
 **Request**
@@ -172,7 +172,7 @@ Request / Responce / Failure structure relates to WebSockets and quite similiar 
     }
 }
 ```
-### HTTP
+# HTTP
 All the connectivity is done via HTTP`S`.
 Below is to be set for using this protocol properly:
  
@@ -211,7 +211,6 @@ Connection: keep-alive
 Vary Accept-Encoding
 {"errorCode":500,"errorMessage":"Repository with name: 'REPO-NAME' already exists"}
 ```
-## <a name="GeneralSpecs"></a>General Specifications
 # <a name="configurationServiceAPI"></a>Configuration Service API
 ## createRepository
 
