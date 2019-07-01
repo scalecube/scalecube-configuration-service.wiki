@@ -212,6 +212,7 @@ Vary Accept-Encoding
 {"errorCode":500,"errorMessage":"Repository with name: 'REPO-NAME' already exists"}
 ```
 # <a name="configurationServiceAPI"></a>Configuration Service API
+
 ## createRepository
 
 This operation enables to create the specified Repository for collecting and storing the relevant entries.
