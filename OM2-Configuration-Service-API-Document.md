@@ -215,7 +215,7 @@ Connection: keep-alive
 Vary Accept-Encoding
 {"errorCode":500,"errorMessage":"Repository with name: 'REPO-NAME' already exists"}
 ```
-# <a name="configurationServiceAPI"></a>Configuration Service API
+## Configuration Service API
 ## createRepository
 
 This operation enables to create the specified Repository for collecting and storing the relevant entries.
@@ -229,8 +229,6 @@ Parameter|	Type|	Description
 ---|---|---
 apiKey|	String|The requested API key
 repository|String|Repository name 
-
-
 
 <summary><b>WS Samples</b></summary>  
 
