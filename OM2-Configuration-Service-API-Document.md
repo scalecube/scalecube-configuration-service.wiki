@@ -2,7 +2,7 @@
 - [Introduction](#Introduction)
   - [General Specifications](#GeneralSpecs)
     - [Error Codes](#GeneralSpecs)
-    - [WebSockets](#webSockets)
+    - [WebSockets](#GeneralSpecs)
     - [HTTP](#HTTP)
      
 - [Configuration service API](#configurationServiceAPI)
