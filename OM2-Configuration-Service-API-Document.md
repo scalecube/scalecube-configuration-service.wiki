@@ -46,7 +46,8 @@ How to connect via **HTTP** will be listed below
 
 ## <a name="GeneralSpecs"></a>General Specifications
 
-# <a name="errorCodes"></a>Error Codes#
+# <a name="errorCodes"></a>Error Codes
+
 There is no specific error architecture implemented for the Service exceptions thus they are handled by **Scalecube** services and always be the default error code`500`. Thus below are listed all the related error messages which could be common with related methods (endpoints):
 
 **Error Codes**
@@ -57,7 +58,7 @@ Code|Message
 500|`Permission denied (invalid permission level for specified API key)`
 <details>
 
-# <a name="webSockets"></a>WebSockets#
+# <a name="webSockets"></a>WebSockets
 
 **Request Parameters**  
 
@@ -138,7 +139,8 @@ sig|Description
 2|Stream closed with failure
 3|Stream was cancelled (closed) due to the consumer request
 
-# <a name="webSockets"></a>WebSockets#
+# RSocket which use the WebSocket as an integral part for connecting
+
 Request / Responce / Failure structure relates to WebSockets and quite similiar to it:
 
 **Request**
@@ -174,7 +176,7 @@ Request / Responce / Failure structure relates to WebSockets and quite similiar 
     }
 }
 ```
-# HTTP
+# <a name="HTTP"></a>HTTP
 All the connectivity is done via HTTP`S`.
 Below is to be set for using this protocol properly:
  
