@@ -1,8 +1,8 @@
 ## Table of Contents
 - [Introduction](#Introduction)
   - [General Specifications](#GeneralSpecs)
-    - [Error Codes](#errorCodes)
-    - [WebSockets](#webSockets)
+    - [Error Codes](#ErrorCodes)
+    - [WebSockets](#WebSockets)
     - [HTTP](#HTTP)
      
 - [Configuration service API](#configurationServiceAPI)
@@ -46,7 +46,7 @@ How to connect via **HTTP** will be listed below
 
 ## <a name="GeneralSpecs"></a>General Specifications
 
-# <a name="errorCodes"></a>Error Codes
+# <a name="ErrorCodes"></a>Error Codes
 
 There is no specific error architecture implemented for the Service exceptions thus they are handled by **Scalecube** services and always be the default error code`500`. Thus below are listed all the related error messages which could be common with related methods (endpoints):
 
@@ -58,7 +58,7 @@ Code|Message
 500|`Permission denied (invalid permission level for specified API key)`
 <details>
 
-# <a name="webSockets"></a>WebSockets
+# <a name="WebSockets"></a>WebSockets
 
 **Request Parameters**  
 
