@@ -217,8 +217,10 @@ Connection: keep-alive
 Vary Accept-Encoding
 {"errorCode":500,"errorMessage":"Repository with name: 'REPO-NAME' already exists"}
 ```
+
 #<a name="configurationServiceAPI"></a>Configuration Service API
-## createRepository
+
+### <a name="createRepository"></a>createRepository
 
 This operation enables to create the specified Repository for collecting and storing the relevant entries.
 Allowed role: `Owner`.
