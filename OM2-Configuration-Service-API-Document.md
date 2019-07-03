@@ -1,9 +1,9 @@
 ## Table of Contents
 - [Introduction](#Introduction)
   - [General Specifications](#GeneralSpecs)
-    - [Error Codes](#ErrorCodes)
-    - [WebSockets](#WebSockets)
-    - [HTTP](#HTTP)
+  - [Error Codes](#ErrorCodes)
+  - [WebSockets](#WebSockets)
+  - [HTTP](#HTTP)
      
 - [Configuration service API](#configurationServiceAPI)
   - [createRepository](#createRepository)
