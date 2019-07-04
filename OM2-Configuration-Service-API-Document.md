@@ -56,7 +56,6 @@ Code|Message
 ---|---
 500|`Permission denied (invalid permission level for specified API key)`
 500|`Permission denied (invalid permission level for specified API key)`
-<details>
 
 ### WebSockets
 
@@ -220,7 +219,8 @@ Vary Accept-Encoding
 
 #<a name="configurationServiceAPI"></a>Configuration Service API
 
-### <a name="createRepository"></a>createRepository
+## createRepository  
+
 
 This operation enables to create the specified Repository for collecting and storing the relevant entries.
 Allowed role: `Owner`.
