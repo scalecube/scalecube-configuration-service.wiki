@@ -58,7 +58,7 @@ Code|Message
 500|`Permission denied (invalid permission level for specified API key)`
 <details>
 
-### <a name="WebSockets"></a>WebSockets
+### WebSockets
 
 **Request Parameters**  
 
