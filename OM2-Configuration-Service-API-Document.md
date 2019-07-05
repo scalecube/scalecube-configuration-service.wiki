@@ -577,7 +577,7 @@ entries|Json[]|List of all key/value entries in the repository (Array of Json)
 
 ## updateEntry
 
-This operation enables to update a specific entry.
+This operation enables to update a specific entry per particular key within the required repository. Nothing will be overwritten, only the version will increase by `1`.
 Allowed roles: `Owner` or `Admin`.
 
 
@@ -596,8 +596,7 @@ value|Json|Specified value for the key/ value entry
 
 Parameter|	Type|	Description
 ---|---|---
-value|Json|Specified value for the key/ value entry 
-key|String|Specified key name for the key/ value entry 
+verrsion|String|`n`(where n - current version which equals `n+1`) - curent version which incrementaly increased per specific key
 
 <details>
 
@@ -623,7 +622,7 @@ key|String|Specified key name for the key/ value entry
 {
 	"q":"/configuration/updateEntry",
 	"sid":1,
-	"d":{}
+	"d":{"version":7}
         {
         "sig":1,
         "sid":1
@@ -635,7 +634,7 @@ key|String|Specified key name for the key/ value entry
 
 ## deleteEntry
 
-This operation enables to delete a specific entry.
+This operation enables to delete a specific key/ entry from particular Repository.
 Allowed roles: `Owner` or `Admin`.
 
 Endpoint: `/configuration/deleteEntry`
@@ -652,8 +651,7 @@ key|String|Specified key name for the key/ value entry
 
 Parameter|	Type|	Description
 ---|---|---
-value|Json|Specified value for the key/ value entry 
-key|String|Specified key name for the key/ value entry 
+{}|String|Acknowledgment (Empty object)
 
 <details>
 <summary><b>WS Samples</b></summary>  
