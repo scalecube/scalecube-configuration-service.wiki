@@ -52,10 +52,10 @@ There is no specific error architecture implemented for the Service exceptions t
 
 **Error Codes**
 
-Code|Message
----|---
-500|`Permission denied (invalid permission level for specified API key)`
-500|`Permission denied (invalid permission level for specified API key)`
+Code|Message|Description
+---|---|---
+500|`Permission denied`| (invalid permission level for specified API key)
+500|`Permission denied`| (invalid permission level for specified API key)
 
 ### WebSockets
 
