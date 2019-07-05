@@ -62,10 +62,9 @@ Code|Message|Description
 500|`Repository with name: 'REPO-NAME' already exists`|specified repository currently in use for the particular organization
 500|`Repository 'REPO-NAME' key 'KEY-NAME' already exists`|specified key already exists in the particular repository
 500|`Repository 'REPO-NAME' key 'KEY-NAME' not found`|specified key doesn't exist in the particular repository either specified repository doesn't exist
-500|`Key 'KEY-NAME' version '999999' not found`|specified version number doesn't exist in the particular repository (applied only for readEntry method)
+500|`Key 'KEY-NAME' version '999999' not found`|specified version number doesn't exist in the particular repository (applied only for `readEntry` method)
 500|`Failed to decode data on message q=/configuration/readEntry`| version filed isn't the `int` datatype
 500|`Failed to decode data on message q=/configuration/readList`| version filed isn't the `int` datatype
-
 
 
 ### WebSockets
@@ -232,7 +231,6 @@ Vary Accept-Encoding
 
 ## createRepository  
 
-
 This operation enables to create the specified Repository for collecting and storing the relevant entries.
 Allowed role: `Owner`.
 
@@ -240,7 +238,7 @@ Endpoint: `/configuration/createRepository`
 
 **Request Parameters**
 
-Parameter|	Type|	Description
+Parameter|Type|Description
 ---|---|---
 apiKey|	String|The requested API key
 repository|String|Repository name 
@@ -272,20 +270,8 @@ repository|String|Repository name
         }
 }
 ```
-
-**Failure Response**
-```javascript
-{
-	"sig":2,
-	"q":"/io.scalecube.services.error/500",
-	"sid":1,
-	"d":{
-		"errorCode":500,
-                "errorMessage":"Permission denied"   
-	}
-}
-```
 </details>
+
 
 ## createEntry
 
@@ -303,12 +289,6 @@ repository|String|Repository name
 key|String|Specified key name for the key/ value entry 
 value|Json|Specified value for the key/ value entry 
 
-
-**Error Codes**
-
-Code|Message
----|---
-500|`repository: 'Name' not found (invalid repository)`
 <details>
 
 <summary><b>WS Samples</b></summary>  
@@ -340,20 +320,8 @@ Code|Message
         }
 }
 ```
-
-**Failure Response**
-```javascript
-{
-	"sig":2,
-	"q":"/io.scalecube.services.error/500",
-	"sid":1,
-	"d":{
-		"errorCode":500,
-                "errorMessage":"repository: 'Name' not found"   
-	}
-}
-```
 </details>
+
 
 ## updateEntry
 
