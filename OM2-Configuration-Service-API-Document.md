@@ -243,6 +243,12 @@ Parameter|Type|Description
 apiKey|	String|The requested API key
 repository|String|Repository name 
 
+**Response Parameters**
+
+Parameter|	Type|	Description
+---|---|---
+{}|String|Acknowledgmen (Empty object)
+
 <summary><b>WS Samples</b></summary>  
 
 **Request**  
