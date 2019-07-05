@@ -337,118 +337,6 @@ verrsio|String|Specified key name for the key/ value entry
 </details>
 
 
-## updateEntry
-
-This operation enables to update a specific entry.
-Allowed roles: `Owner` or `Admin`.
-
-
-Endpoint: `/configuration/updateEntry`
-
-**Request Parameters**
-
-Parameter|	Type|	Description
----|---|---
-apiKey|	String|The requested API key
-repository|String|Repository name 
-key|String|Specified key name for the key/ value entry 
-value|Json|Specified value for the key/ value entry 
-
-**Response Parameters**
-
-Parameter|	Type|	Description
----|---|---
-value|Json|Specified value for the key/ value entry 
-key|String|Specified key name for the key/ value entry 
-
-<details>
-
-<summary><b>WS Samples</b></summary>  
-
-**Request**  
-
-```javascript
-{
-	"q":"/configuration/updateEntry,
-	"sid": 1,
-	"d":{
-		"apiKey": "API-KEY",
-                "repository": "REPO-NAME",
-                "key": "KEY-NAME",
-                "value": "JSON-DATA"   
-	}
-}
-```
-
-**Success Response**
-```javascript
-{
-	"q":"/configuration/updateEntry",
-	"sid":1,
-	"d":{}
-        {
-        "sig":1,
-        "sid":1
-        }
-}
-```
-</details>
-
-
-## deleteEntry
-
-This operation enables to delete a specific entry.
-Allowed roles: `Owner` or `Admin`.
-
-Endpoint: `/configuration/deleteEntry`
-
-**Request Parameters**
-
-Parameter|	Type|	Description
----|---|---
-apiKey|	String|The requested API key
-repository|String|Repository name 
-key|String|Specified key name for the key/ value entry 
-
-**Response Parameters**
-
-Parameter|	Type|	Description
----|---|---
-value|Json|Specified value for the key/ value entry 
-key|String|Specified key name for the key/ value entry 
-
-<details>
-<summary><b>WS Samples</b></summary>  
-
-**Request**  
-
-```javascript
-{
-	"q":"/configuration/deleteEntry",
-	"sid": 1,
-	"d":{
-		"apiKey": "API-TOKEN",
-                "repository": "specifiedRepoName",
-                "key": "specifiedKeyName"   
-	}
-}
-```
-
-**Success Response**
-```javascript
-{
-	"q":"/configuration/deleteEntry",
-	"sid":1,
-	"d":{}
-    {
-        "sig":1,
-        "sid":1
-    }
-}
-```
-</details>
-
-
 ## readEntry
 
 This operation enables to get a specific entry.
@@ -674,6 +562,118 @@ entries|Json[]|List of all key/value entries in the repository (Array of Json)
 		"super": "value-6"
 	}
 }]
+    {
+        "sig":1,
+        "sid":1
+    }
+}
+```
+</details>
+
+
+## updateEntry
+
+This operation enables to update a specific entry.
+Allowed roles: `Owner` or `Admin`.
+
+
+Endpoint: `/configuration/updateEntry`
+
+**Request Parameters**
+
+Parameter|	Type|	Description
+---|---|---
+apiKey|	String|The requested API key
+repository|String|Repository name 
+key|String|Specified key name for the key/ value entry 
+value|Json|Specified value for the key/ value entry 
+
+**Response Parameters**
+
+Parameter|	Type|	Description
+---|---|---
+value|Json|Specified value for the key/ value entry 
+key|String|Specified key name for the key/ value entry 
+
+<details>
+
+<summary><b>WS Samples</b></summary>  
+
+**Request**  
+
+```javascript
+{
+	"q":"/configuration/updateEntry,
+	"sid": 1,
+	"d":{
+		"apiKey": "API-KEY",
+                "repository": "REPO-NAME",
+                "key": "KEY-NAME",
+                "value": "JSON-DATA"   
+	}
+}
+```
+
+**Success Response**
+```javascript
+{
+	"q":"/configuration/updateEntry",
+	"sid":1,
+	"d":{}
+        {
+        "sig":1,
+        "sid":1
+        }
+}
+```
+</details>
+
+
+## deleteEntry
+
+This operation enables to delete a specific entry.
+Allowed roles: `Owner` or `Admin`.
+
+Endpoint: `/configuration/deleteEntry`
+
+**Request Parameters**
+
+Parameter|	Type|	Description
+---|---|---
+apiKey|	String|The requested API key
+repository|String|Repository name 
+key|String|Specified key name for the key/ value entry 
+
+**Response Parameters**
+
+Parameter|	Type|	Description
+---|---|---
+value|Json|Specified value for the key/ value entry 
+key|String|Specified key name for the key/ value entry 
+
+<details>
+<summary><b>WS Samples</b></summary>  
+
+**Request**  
+
+```javascript
+{
+	"q":"/configuration/deleteEntry",
+	"sid": 1,
+	"d":{
+		"apiKey": "API-TOKEN",
+                "repository": "specifiedRepoName",
+                "key": "specifiedKeyName"   
+	}
+}
+```
+
+**Success Response**
+```javascript
+{
+	"q":"/configuration/deleteEntry",
+	"sid":1,
+	"d":{}
     {
         "sig":1,
         "sid":1
