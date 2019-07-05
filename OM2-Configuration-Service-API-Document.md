@@ -54,8 +54,14 @@ There is no specific error architecture implemented for the Service exceptions t
 
 Code|Message|Description
 ---|---|---
-500|`Permission denied`| (invalid permission level for specified API key)
-500|`Permission denied`| (invalid permission level for specified API key)
+500|`Token verification failed`| invalid Token
+500|`Permission denied`| invalid permission level for the specified API key
+500|`Please specify 'apiKey'`| required field is missed
+500|`Please specify 'repository'`| required field is missed
+500|`Please specify 'key'`| required field is missed
+500|`Repository with name: 'REPO-NAME' already exists`|specified repository currently in use for the particular organization
+500|`Repository 'REPO-NAME' key 'KEY-NAME' already exists`|specified key already exists in the particular repository
+500|`Repository 'REPO-NAME' key 'KEY-NAME' not found`|specified key doesn't exist in the particular repository
 
 ### WebSockets
 
