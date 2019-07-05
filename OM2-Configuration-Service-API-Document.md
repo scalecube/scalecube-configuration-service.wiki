@@ -297,6 +297,12 @@ repository|String|Repository name
 key|String|Specified key name for the key/ value entry 
 value|Json|Specified value for the key/ value entry 
 
+**Response Parameters**
+
+Parameter|	Type|	Description
+---|---|---
+verrsio|String|Specified key name for the key/ value entry 
+
 <details>
 
 <summary><b>WS Samples</b></summary>  
@@ -348,6 +354,13 @@ repository|String|Repository name
 key|String|Specified key name for the key/ value entry 
 value|Json|Specified value for the key/ value entry 
 
+**Response Parameters**
+
+Parameter|	Type|	Description
+---|---|---
+value|Json|Specified value for the key/ value entry 
+key|String|Specified key name for the key/ value entry 
+
 <details>
 
 <summary><b>WS Samples</b></summary>  
@@ -387,7 +400,6 @@ value|Json|Specified value for the key/ value entry
 This operation enables to delete a specific entry.
 Allowed roles: `Owner` or `Admin`.
 
-
 Endpoint: `/configuration/deleteEntry`
 
 **Request Parameters**
@@ -396,6 +408,13 @@ Parameter|	Type|	Description
 ---|---|---
 apiKey|	String|The requested API key
 repository|String|Repository name 
+key|String|Specified key name for the key/ value entry 
+
+**Response Parameters**
+
+Parameter|	Type|	Description
+---|---|---
+value|Json|Specified value for the key/ value entry 
 key|String|Specified key name for the key/ value entry 
 
 <details>
@@ -434,7 +453,6 @@ key|String|Specified key name for the key/ value entry
 
 This operation enables to get a specific entry.
 Allowed roles: `Owner` or `Admin` or `Member`.
-
 
 Endpoint: `/configuration/readEntry`
 
@@ -575,6 +593,87 @@ entries|Json[]|List of all key/value entries in the repository (Array of Json)
                  ]
              }
     }
+    {
+        "sig":1,
+        "sid":1
+    }
+}
+```
+</details>
+
+## readEntryHistory
+
+This operation enables to get all entries for the required Repository. 
+Allowed roles: `Owner` or `Admin` or `Member`.
+
+Endpoint: `/configuration/readEntryHistory`
+
+**Request Parameters**
+
+Parameter|	Type|	Description
+---|---|---
+apiKey|	String|The requested API key
+repository|String|Repository name 
+
+**Response Parameters**
+
+Parameter|	Type|	Description
+---|---|---
+entries|Json[]|List of all key/value entries in the repository (Array of Json)
+
+<details>
+
+<summary><b>WS Samples</b></summary>  
+
+**Request**  
+
+```javascript
+{
+	"q":"/configuration/readList",
+	"sid": 1,
+	"d":{
+                 "apiKey": "API-KEY",
+                 "repository": "REPO-NAME"
+        }
+}
+```
+
+**Success Response**
+```javascript
+{
+	"q":"/configuration/readList",
+	"sid":1,
+	"d":[{
+	"version": 1,
+	"value": {
+		"super": "value-1"
+	}
+}, {
+	"version": 2,
+	"value": {
+		"super": "value-2"
+	}
+}, {
+	"version": 3,
+	"value": {
+		"super": "value-3"
+	}
+}, {
+	"version": 4,
+	"value": {
+		"super": "value-4"
+	}
+}, {
+	"version": 5,
+	"value": {
+		"super": "value-5"
+	}
+}, {
+	"version": 6,
+	"value": {
+		"super": "value-6"
+	}
+}]
     {
         "sig":1,
         "sid":1
