@@ -340,13 +340,6 @@ repository|String|Repository name
 key|String|Specified key name for the key/ value entry 
 value|Json|Specified value for the key/ value entry 
 
-
-
-**Error Codes**
-
-Code|Message
----|---
-500|`key: 'Name' not found (invalid key)`
 <details>
 
 <summary><b>WS Samples</b></summary>  
@@ -378,20 +371,8 @@ Code|Message
         }
 }
 ```
-
-**Failure Response**
-```javascript
-{
-	"sig":2,
-	"q":"/io.scalecube.services.error/500",
-	"sid":1,
-	"d":{
-		"errorCode":500,
-                "errorMessage":"key: 'Name' not found"   
-	}
-}
-```
 </details>
+
 
 ## deleteEntry
 
@@ -408,12 +389,6 @@ Parameter|	Type|	Description
 apiKey|	String|The requested API key
 repository|String|Repository name 
 key|String|Specified key name for the key/ value entry 
-
-**Error Codes**
-
-Code|Message
----|---
-500|`key:'Name' not found`
 
 <details>
 <summary><b>WS Samples</b></summary>  
@@ -444,20 +419,8 @@ Code|Message
     }
 }
 ```
-
-**Failure Response**
-```javascript
-{
-	"sig":2,
-	"q":"/io.scalecube.services.error/500",
-	"sid":1,
-	"d":{
-		"errorCode":500,
-                "errorMessage":"key:'Name' not found"   
-	}
-}
-```
 </details>
+
 
 ## readEntry
 
@@ -481,14 +444,6 @@ Parameter|	Type|	Description
 ---|---|---
 value|Json|Specified value for the key/ value entry 
 key|String|Specified key name for the key/ value entry 
-
-**Error Codes**
-
-Code|Message
----|---
-500|`Please specify 'apiKey'`
-500|`Please specify 'repository'`
-500|`Please specify 'key'`
 
 <details>
 <summary><b>WS Samples</b></summary>  
@@ -529,20 +484,8 @@ Code|Message
     }
 }
 ```
-
-**Failure Response**
-```javascript
-{
-	"sig":2,
-	"q":"/io.scalecube.services.error/500",
-	"sid":1,
-	"d":{
-		"errorCode":500,
-                "errorMessage":"Please specify 'repository'"   
-	}
-}
-```
 </details>
+
 
 ## readList
 
@@ -564,14 +507,8 @@ Parameter|	Type|	Description
 ---|---|---
 entries|Json[]|List of all key/value entries in the repository (Array of Json)
 
-**Error Codes**
-
-Code|Message
----|---
-500|`Token verification failed`
-
-
 <details>
+
 <summary><b>WS Samples</b></summary>  
 
 **Request**  
@@ -634,19 +571,6 @@ Code|Message
         "sig":1,
         "sid":1
     }
-}
-```
-
-**Failure Response**
-```javascript
-{
-	"sig":2,
-	"q":"/io.scalecube.services.error/500",
-	"sid":1,
-	"d":{
-		 "errorCode":500,
-                 "errorMessage":"Token verification failed"   
-	}
 }
 ```
 </details>
