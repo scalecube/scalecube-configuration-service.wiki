@@ -408,7 +408,7 @@ key|String|Specified key name for the key/ value entry
 
 ## readList
 
-This operation enables to get all the keys and related entries with a particular (specified) version per each key for the required Repository. Either if the version is not specified - to get all the keys and related entries with the last version per each key for the required Repository. If the specific version doesn't exist then the `empty array` will be returned.  
+This operation enables to get all the keys and related entries with a particular (specified) version per each key within the required Repository. Either if the version is not specified - to get all the keys and related entries with the last version per each key for the required Repository. If the specific version doesn't exist then the `empty array` will be returned.  
 Allowed roles: `Owner` or `Admin` or `Member`.
 
 Endpoint: `/configuration/readList`
@@ -474,7 +474,7 @@ entries|Json[]|List of all key/value entries in the repository (Array of Json)
 
 ## readEntryHistory
 
-This operation enables to get all entries for the required Repository. 
+This operation enables to get all the entries versions per a specific key within the required Repository. 
 Allowed roles: `Owner` or `Admin` or `Member`.
 
 Endpoint: `/configuration/readEntryHistory`
@@ -517,33 +517,54 @@ entries|Json[]|List of all key/value entries in the repository (Array of Json)
 	"d":[{
 	"version": 1,
 	"value": {
-		"super": "value-1"
+		"BTC": "some-instrument-1"
 	}
 }, {
 	"version": 2,
 	"value": {
-		"super": "value-2"
-	}
+		"BTC": {
+			"bitcoin": "BTC-3"
+		}
 }, {
 	"version": 3,
 	"value": {
-		"super": "value-3"
-	}
+		"BTC": {
+			"bitcoin": "BTC-3",
+                        "symbol": "BTC"
+		}
 }, {
 	"version": 4,
 	"value": {
-		"super": "value-4"
-	}
+		"BTC": {
+			"brokerOrderId": "BTC-3",
+                        "symbol": "BTC",
+                        "quotedCurrency": 
+		}
 }, {
 	"version": 5,
 	"value": {
-		"super": "value-5"
-	}
+	                "quoteCurrency": "USD",
+	                "quantityPrecision": 9,
+	                "symbol": "BTCUSD",
+	                "pricePrecision": 10,
+	                "minQuantity": 0.000001,
+	                "calendarId": "C1",
+	                "maxQuantity": 500,
+	                "instrumentDescription": "Bitcoin vs USD"
+}
 }, {
-	"version": 6,
-	"value": {
-		"super": "value-6"
-	}
+	                "version": 6,
+	                "value": {
+	                "quoteCurrency": "USD",
+	                "quantityPrecision": 9,
+	                "symbol": "BTCUSD",
+	                "pricePrecision": 10,
+	                "minQuantity": 0.000001,
+	                "calendarId": "C1",
+	                "maxQuantity": 500,
+	                "instrumentDescription": "Bitcoin vs USD",
+	                "status": "Active"
+}
 }]
     {
         "sig":1,
