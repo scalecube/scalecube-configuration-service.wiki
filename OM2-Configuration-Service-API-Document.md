@@ -249,6 +249,8 @@ Parameter|	Type|	Description
 ---|---|---
 {}|String|Acknowledgmen (Empty object)
 
+<details>
+
 <summary><b>WS Samples</b></summary>  
 
 **Request**  
