@@ -250,7 +250,7 @@ repository|String|Repository name
 
 Parameter|	Type|	Description
 ---|---|---
-{}|String|Acknowledgmen (Empty object)
+{}|String|Acknowledgment (Empty object)
 
 <details>
 
@@ -286,7 +286,7 @@ Parameter|	Type|	Description
 
 ## createEntry
 
-This operation enables to create new key/ value entry in the relevant Repository. 
+This operation enables to create (insert) only new key/ value entry in the relevant Repository. 
 Allowed roles: `Owner` or `Admin`.
 
 Endpoint: `/configuration/createEntry`
@@ -304,7 +304,7 @@ value|Json|Specified value for the key/ value entry
 
 Parameter|	Type|	Description
 ---|---|---
-verrsio|String|Specified key name for the key/ value entry 
+verrsion|String|`1` - default version for each new key
 
 <details>
 
@@ -330,7 +330,7 @@ verrsio|String|Specified key name for the key/ value entry
 {
 	"q":"/configuration/createEntry",
 	"sid":1,
-	"d":{}
+	"d":{"version":1}
         {
         "sig":1,
         "sid":1
@@ -342,7 +342,7 @@ verrsio|String|Specified key name for the key/ value entry
 
 ## readEntry
 
-This operation enables to get a specific entry.
+This operation enables to get a specific entry assigning the required version either get the last entry version if related version key is not specified. If the specific version doesn't exist then the rellevant `error` message will be returned.
 Allowed roles: `Owner` or `Admin` or `Member`.
 
 Endpoint: `/configuration/readEntry`
@@ -354,6 +354,7 @@ Parameter|	Type|	Description
 apiKey|	String|The requested API key
 repository|String|Repository name 
 key|String|Specified key name for the key/ value entry 
+version|int|Specified version for related key in particular repository
 
 **Response Parameters**
 
@@ -375,6 +376,7 @@ key|String|Specified key name for the key/ value entry
                 "apiKey": "API-TOKEN",
                 "repository": "specifiedRepoName",
                 "key": "specifiedKeyName"
+                "version": 2
         }
 }
 ```
@@ -386,9 +388,9 @@ key|String|Specified key name for the key/ value entry
 	"sid":1,
 	"d":{
         "value": {
-                   "name": "Gold",
-                   "instrument": "XAU",
-                   "DecimalPrecision" : "2",
+                   "name": "Euro",
+                   "instrument": "EUR",
+                   "DecimalPrecision" : "4",
                    "Rounding": "down"
                  },
         "key": "specifiedKeyName"
@@ -406,7 +408,7 @@ key|String|Specified key name for the key/ value entry
 
 ## readList
 
-This operation enables to get all entries for the required Repository. 
+This operation enables to get all the keys and related entries with a particular (specified) version per each key for the required Repository. Either if the version is not specified - to get all the keys and related entries with the last version per each key for the required Repository. If the specific version doesn't exist then the `empty array` will be returned.  
 Allowed roles: `Owner` or `Admin` or `Member`.
 
 Endpoint: `/configuration/readList`
@@ -437,6 +439,7 @@ entries|Json[]|List of all key/value entries in the repository (Array of Json)
 	"d":{
                  "apiKey": "API-KEY",
                  "repository": "REPO-NAME"
+                 "version": 3
         }
 }
 ```
@@ -446,42 +449,19 @@ entries|Json[]|List of all key/value entries in the repository (Array of Json)
 {
 	"q":"/configuration/readList",
 	"sid":1,
-	"d":{
-               "entries": [
-                 {
-                   "value": {
-                              "instrumentInstance": {
-                              "name": "Bitcoin",
-                              "instrument": "BTC",
-                              "DecimalPrecision" : "2",
-                              "Rounding": "down"
-                   },
-                   "key": "specifiedKeyName"
-                   }
-                 },
-                 {
-                   "value": {
-                              "instrumentInstance": {
-                              "name": "Gold",
-                              "instrument": "XAU",
-                              "DecimalPrecision" : "2",
-                              "Rounding": "down"
-                   },
-                   "key": "specifiedKeyName2"
-                   }
-                 },
-                 {
-                   "value": {
-                              "instrumentInstance": {
-                              "name": "USOIL",
-                              "instrument": "OIL",
-                              "DecimalPrecision" : "2",
-                              "Rounding": "down"
-                   },
-                   "key": "specifiedKeyName3"
-                   }
-                 }
-                 ]
+	"d":[{
+	"value": {
+		"XAU": "gold-3"
+	},
+	"key": "Gold"
+}, {
+	"value": {
+		"BTC": {
+			"bitcoin": "BTC-3"
+		}
+	},
+	"key": "Crypto"
+}]
              }
     }
     {
