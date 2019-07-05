@@ -61,7 +61,7 @@ Code|Message|Description
 500|`Please specify 'key'`| required field is missed
 500|`Repository with name: 'REPO-NAME' already exists`|specified repository currently in use for the particular organization
 500|`Repository 'REPO-NAME' key 'KEY-NAME' already exists`|specified key already exists in the particular repository
-500|`Repository 'REPO-NAME' key 'KEY-NAME' not found`|specified key doesn't exist in the particular repository
+500|`Repository 'REPO-NAME' key 'KEY-NAME' not found`|specified key doesn't exist in the particular repository either specified repository doesn't exist
 500|`Key 'KEY-NAME' version '999999' not found`|specified version number doesn't exist in the particular repository (applied only for readEntry method)
 500|`Failed to decode data on message q=/configuration/readEntry`| version filed isn't the `int` datatype
 500|`Failed to decode data on message q=/configuration/readList`| version filed isn't the `int` datatype
