@@ -8,10 +8,13 @@
 - [Configuration service API](#configurationServiceAPI)
   - [createRepository](#createRepository)
   - [createEntry](#createEntry)
-  - [updateEntry](#updateEntry)
-  - [deleteEntry](#deleteEntry)
   - [readEntry](#readEntry)
   - [readList](#readList)
+  - [readEntryHistory](#readEntryHistory)
+  - [updateEntry](#updateEntry)
+  - [deleteEntry](#deleteEntry)
+
+
 
 
 # Introduction
