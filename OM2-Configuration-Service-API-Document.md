@@ -1,30 +1,25 @@
 ## Table of Contents
-- [Introduction](#Introduction)
-  - [General Specifications](#GeneralSpecs)
-    - [Error Codes](#ErrorCodes)
-    - [WebSockets](#WebSockets)
-    - [HTTP](#HTTP)
-     
-- [Configuration service API](#configurationServiceAPI)
-  - [createRepository](#createRepository)
-  - [createEntry](#createEntry)
-  - [readEntry](#readEntry)
-  - [readList](#readList)
-  - [readEntryHistory](#readEntryHistory)
-  - [updateEntry](#updateEntry)
-  - [deleteEntry](#deleteEntry)
-
-
+ - [Introduction](#Introduction)
+   - [General Specifications](#GeneralSpecs)     
+ - [Write API](#WriteAPI)
+    - [createRepository](#createRepository)
+    - [createEntry](#createEntry)
+    - [updateEntry](#updateEntry)
+    - [deleteEntry](#deleteEntry)
+ - [Read API](#ReadAPI)
+    - [readEntry](#readEntry)
+    - [readList](#readList)
+    - [readEntryHistory](#readEntryHistory)
+ - [Error Codes](#ErrorCodes)
 
 
 # Introduction
-The OM2 Configuration service API offers to create and manage the separate repositories purposed for metadata (entries) record and storage.
+The Scalecube Configuration service API offers to create and manage a separate repositories for metadata (entries) record and storage.
 
-The underlying technology used is [Scalecube](http://scalecube.io/) a Novel Open-source application-platform that addresses inherent challenges involved in the development of distributed computing.
 
-Configuration service API supports a few connection protocols: 
+Configuration service API supports few connection protocols: 
 * **WebSockets** 
-* **RSocket** which is the part of WebSocket
+* **RSocket** 
 * **HTTP**
 
 Highest throughput and lowest latency are achieved by using WebSockets
@@ -47,30 +42,9 @@ Within the `valid JSON` please be aware that:
 
 How to connect via **HTTP** will be listed below
 
-## <a name="GeneralSpecs"></a>General Specifications
+<details><summary><a name="GeneralSpecs"></a><b>General Specifications</b></summary>
 
-### <a name="ErrorCodes"></a>Error Codes
-
-There is no specific error architecture implemented for the Service exceptions thus they are handled by **Scalecube** services and always be the default error code`500`. Thus below are listed all the related error messages which could be common with related methods (endpoints):
-
-**Error Codes**
-
-Code|Message|Description
----|---|---
-500|`Token verification failed`| invalid Token
-500|`Permission denied`| invalid permission level for the specified API key
-500|`Please specify 'apiKey'`| required field is missed
-500|`Please specify 'repository'`| required field is missed
-500|`Please specify 'key'`| required field is missed
-500|`Repository with name: 'REPO-NAME' already exists`|specified repository currently in use for the particular organization
-500|`Repository 'REPO-NAME' key 'KEY-NAME' already exists`|specified key already exists in the particular repository
-500|`Repository 'REPO-NAME' key 'KEY-NAME' not found`|specified key doesn't exist in the particular repository either specified repository doesn't exist
-500|`Key 'KEY-NAME' version '999999' not found`|specified version number doesn't exist in the particular repository (applied only for `readEntry` method)
-500|`Failed to decode data on message q=/configuration/readEntry`| version filed isn't the `int` datatype
-500|`Failed to decode data on message q=/configuration/readList`| version filed isn't the `int` datatype
-
-
-### WebSockets
+**WebSockets**
 
 **Request Parameters**  
 
@@ -151,10 +125,10 @@ sig|Description
 2|Stream closed with failure
 3|Stream was cancelled (closed) due to the consumer request
 
-# RSocket which use the WebSocket as an integral part for connecting
+**RSocket **
 
-Request / Responce / Failure structure relates to WebSockets and quite similiar to it:
-
+Request / Response / Failure structure are very close to WebSockets
+ 
 **Request**
 ```javascript
 {
@@ -189,7 +163,7 @@ Request / Responce / Failure structure relates to WebSockets and quite similiar 
 }
 ```
 
-### <a name="HTTP"></a>HTTP
+**HTTP**
 
 All the connectivity is done via HTTP`S`.
 Below is to be set for using this protocol properly:
@@ -230,7 +204,9 @@ Vary Accept-Encoding
 {"errorCode":500,"errorMessage":"Repository with name: 'REPO-NAME' already exists"}
 ```
 
-#<a name="configurationServiceAPI"></a>Configuration Service API
+</details>
+
+# <a name="writeAPI"></a>Write API
 
 ## createRepository  
 
@@ -246,11 +222,6 @@ Parameter|Type|Description
 apiKey|	String|The requested API key
 repository|String|Repository name 
 
-**Response Parameters**
-
-Parameter|	Type|	Description
----|---|---
-{}|String|Acknowledgment (Empty object)
 
 <details>
 
@@ -275,11 +246,8 @@ Parameter|	Type|	Description
 	"q":"/configuration/createRepository",
 	"sid":1,
 	"d":{}
-        {
-        "sig":1,
-        "sid":1
-        }
 }
+
 ```
 </details>
 
@@ -304,7 +272,7 @@ value|Json|Specified value for the key/ value entry
 
 Parameter|	Type|	Description
 ---|---|---
-verrsion|String|`1` - default version for each new key
+version|String|`1` fixed version for all new entries
 
 <details>
 
@@ -330,19 +298,126 @@ verrsion|String|`1` - default version for each new key
 {
 	"q":"/configuration/createEntry",
 	"sid":1,
-	"d":{"version":1}
-        {
-        "sig":1,
-        "sid":1
-        }
+	"d":{
+		"version":1
+	}
+}
+
+
+```
+</details>
+
+
+## updateEntry
+
+This operation enables to delete a specific key/ entry from particular Repository.
+This operation enables to update a specific key/ entry from particular Repository.
+Note: By updating entry the version is increased but the previous version remains in system. 
+
+Allowed roles: `Owner` or `Admin`.
+
+
+Endpoint: `/configuration/updateEntry`
+
+**Request Parameters**
+
+Parameter|	Type|	Description
+---|---|---
+apiKey|	String|The requested API key
+repository|String|Repository name 
+key|String|Specified key name for the key/ value entry 
+value|Json|Specified value for the key/ value entry 
+
+**Response Parameters**
+
+Parameter|	Type|	Description
+---|---|---
+version|String|New version number for the specific key
+
+<details>
+
+<summary><b>WS Samples</b></summary>  
+
+**Request**  
+
+```javascript
+{
+	"q":"/configuration/updateEntry,
+	"sid": 1,
+	"d":{
+		"apiKey": "API-KEY",
+                "repository": "REPO-NAME",
+                "key": "KEY-NAME",
+                "value": "JSON-DATA"   
+	}
+}
+```
+
+**Success Response**
+```javascript
+{
+	"q":"/configuration/updateEntry",
+	"sid":1,
+	"d":
+	{
+		"version":7
+	}
 }
 ```
 </details>
 
 
+## deleteEntry
+
+This operation enables to delete a specific key/ entry from particular Repository.
+Allowed roles: `Owner` or `Admin`.
+
+Endpoint: `/configuration/deleteEntry`
+
+**Request Parameters**
+
+Parameter|	Type|	Description
+---|---|---
+apiKey|	String|The requested API key
+repository|String|Repository name 
+key|String|Specified key name for the key/ value entry 
+
+
+<details>
+<summary><b>WS Samples</b></summary>  
+
+**Request**  
+
+```javascript
+{
+	"q":"/configuration/deleteEntry",
+	"sid": 1,
+	"d":{
+		"apiKey": "API-TOKEN",
+                "repository": "specifiedRepoName",
+                "key": "specifiedKeyName"   
+	}
+}
+```
+
+**Success Response**
+```javascript
+{
+	"q":"/configuration/deleteEntry",
+	"sid":1,
+	"d":{}
+}
+```
+</details>
+
+# <a name="readAPI"></a>Read API
+
+
 ## readEntry
 
-This operation enables to get a specific entry assigning the required version either get the last entry version if related version key is not specified. If the specific version doesn't exist then the rellevant `error` message will be returned.
+This method enables to get a specific entry. 
+By default it will return the latest version of the key unless specific version was requested. 
+
 Allowed roles: `Owner` or `Admin` or `Member`.
 
 Endpoint: `/configuration/readEntry`
@@ -354,7 +429,7 @@ Parameter|	Type|	Description
 apiKey|	String|The requested API key
 repository|String|Repository name 
 key|String|Specified key name for the key/ value entry 
-version|int|Specified version for related key in particular repository
+version `optional` |int|Specific version of the key
 
 **Response Parameters**
 
@@ -396,11 +471,6 @@ key|String|Specified key name for the key/ value entry
         "key": "specifiedKeyName"
         }
     }
-
-    {
-         "sig":1,
-         "sid":1
-    }
 }
 ```
 </details>
@@ -408,7 +478,9 @@ key|String|Specified key name for the key/ value entry
 
 ## readList
 
-This operation enables to get all the keys and related entries with a particular (specified) version per each key within the required Repository. Either if the version is not specified - to get all the keys and related entries with the last version per each key for the required Repository. If the specific version doesn't exist then the `empty array` will be returned.  
+This method enables to get all entries for the required Repository.
+By default it will return the latest version of the keys unless specific version was requested, in such case only keys with the requested version will be returned.
+
 Allowed roles: `Owner` or `Admin` or `Member`.
 
 Endpoint: `/configuration/readList`
@@ -419,6 +491,8 @@ Parameter|	Type|	Description
 ---|---|---
 apiKey|	String|The requested API key
 repository|String|Repository name 
+version `optional` |int|Specific version of the keys
+
 
 **Response Parameters**
 
@@ -464,17 +538,13 @@ entries|Json[]|List of all key/value entries in the repository (Array of Json)
 }]
              }
     }
-    {
-        "sig":1,
-        "sid":1
-    }
 }
 ```
 </details>
 
 ## readEntryHistory
 
-This operation enables to get all the entries versions per a specific key within the required Repository. 
+This method enables to get all the versions per a specific entry. 
 Allowed roles: `Owner` or `Admin` or `Member`.
 
 Endpoint: `/configuration/readEntryHistory`
@@ -566,120 +636,27 @@ entries|Json[]|List of all key/value entries in the repository (Array of Json)
 	                "status": "Active"
 }
 }]
-    {
-        "sig":1,
-        "sid":1
-    }
+
 }
 ```
 </details>
 
+## <a name="ErrorCodes"></a>Error Codes
 
-## updateEntry
+The below error message are common for the configuration service API. 
+**Error Codes**
 
-This operation enables to update a specific entry per particular key within the required repository. Nothing will be overwritten, only the version will increase by `1`.
-Allowed roles: `Owner` or `Admin`.
-
-
-Endpoint: `/configuration/updateEntry`
-
-**Request Parameters**
-
-Parameter|	Type|	Description
+Code|Message|Description
 ---|---|---
-apiKey|	String|The requested API key
-repository|String|Repository name 
-key|String|Specified key name for the key/ value entry 
-value|Json|Specified value for the key/ value entry 
+500|`Token verification failed`| invalid Token
+500|`Permission denied`| invalid permission level for the specified API key
+500|`Please specify 'apiKey'`| required field is missed
+500|`Please specify 'repository'`| required field is missed
+500|`Please specify 'key'`| required field is missed
+500|`Repository with name: 'REPO-NAME' already exists`|specified repository currently in use for the particular organization
+500|`Repository 'REPO-NAME' key 'KEY-NAME' already exists`|specified key already exists in the particular repository
+500|`Repository 'REPO-NAME' key 'KEY-NAME' not found`|specified key doesn't exist in the particular repository either specified repository doesn't exist
+500|`Key 'KEY-NAME' version '999999' not found`|specified version number doesn't exist in the particular repository (applied only for `readEntry` method)
+500|`Failed to decode data on message q=/configuration/readEntry`| version filed isn't the `int` datatype
+500|`Failed to decode data on message q=/configuration/readList`| version filed isn't the `int` datatype
 
-**Response Parameters**
-
-Parameter|	Type|	Description
----|---|---
-verrsion|String|`n`(where n - current version which equals `n+1`) - curent version which incrementaly increased per specific key
-
-<details>
-
-<summary><b>WS Samples</b></summary>  
-
-**Request**  
-
-```javascript
-{
-	"q":"/configuration/updateEntry,
-	"sid": 1,
-	"d":{
-		"apiKey": "API-KEY",
-                "repository": "REPO-NAME",
-                "key": "KEY-NAME",
-                "value": "JSON-DATA"   
-	}
-}
-```
-
-**Success Response**
-```javascript
-{
-	"q":"/configuration/updateEntry",
-	"sid":1,
-	"d":{"version":7}
-        {
-        "sig":1,
-        "sid":1
-        }
-}
-```
-</details>
-
-
-## deleteEntry
-
-This operation enables to delete a specific key/ entry from particular Repository.
-Allowed roles: `Owner` or `Admin`.
-
-Endpoint: `/configuration/deleteEntry`
-
-**Request Parameters**
-
-Parameter|	Type|	Description
----|---|---
-apiKey|	String|The requested API key
-repository|String|Repository name 
-key|String|Specified key name for the key/ value entry 
-
-**Response Parameters**
-
-Parameter|	Type|	Description
----|---|---
-{}|String|Acknowledgment (Empty object)
-
-<details>
-<summary><b>WS Samples</b></summary>  
-
-**Request**  
-
-```javascript
-{
-	"q":"/configuration/deleteEntry",
-	"sid": 1,
-	"d":{
-		"apiKey": "API-TOKEN",
-                "repository": "specifiedRepoName",
-                "key": "specifiedKeyName"   
-	}
-}
-```
-
-**Success Response**
-```javascript
-{
-	"q":"/configuration/deleteEntry",
-	"sid":1,
-	"d":{}
-    {
-        "sig":1,
-        "sid":1
-    }
-}
-```
-</details>
