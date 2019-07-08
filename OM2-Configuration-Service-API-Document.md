@@ -219,7 +219,7 @@ Endpoint: `/configuration/createRepository`
 
 Parameter|Type|Description
 ---|---|---
-apiKey|	String|The requested API key
+apiKey|	Object|The requested API key
 repository|String|Repository name 
 
 
@@ -263,16 +263,16 @@ Endpoint: `/configuration/createEntry`
 
 Parameter|	Type|	Description
 ---|---|---
-apiKey|	String|The requested API key
+apiKey|	Object|The requested API key
 repository|String|Repository name 
 key|String|Specified key name for the key/ value entry 
-value|Json|Specified value for the key/ value entry 
+value|JsonNode|Specified value for the key/ value entry 
 
 **Response Parameters**
 
 Parameter|	Type|	Description
 ---|---|---
-version|String|`1` fixed version for all new entries
+version|Integer|`1` fixed version for all new entries
 
 <details>
 
@@ -310,9 +310,8 @@ version|String|`1` fixed version for all new entries
 
 ## updateEntry
 
-This operation enables to delete a specific key/ entry from particular Repository.
 This operation enables to update a specific key/ entry from particular Repository.
-Note: By updating entry the version is increased but the previous version remains in system. 
+Note: By updating entry the version is increased but the previous version remains in the system. 
 
 Allowed roles: `Owner` or `Admin`.
 
@@ -326,13 +325,13 @@ Parameter|	Type|	Description
 apiKey|	String|The requested API key
 repository|String|Repository name 
 key|String|Specified key name for the key/ value entry 
-value|Json|Specified value for the key/ value entry 
+value|JsonNode|Specified value for the key/ value entry 
 
 **Response Parameters**
 
 Parameter|	Type|	Description
 ---|---|---
-version|String|New version number for the specific key
+version|Integer|New version number for the specific key
 
 <details>
 
@@ -348,7 +347,7 @@ version|String|New version number for the specific key
 		"apiKey": "API-KEY",
                 "repository": "REPO-NAME",
                 "key": "KEY-NAME",
-                "value": "JSON-DATA"   
+                "value": {"NEW":"JSON-DATA"}   
 	}
 }
 ```
@@ -360,7 +359,7 @@ version|String|New version number for the specific key
 	"sid":1,
 	"d":
 	{
-		"version":7
+	    "version":7
 	}
 }
 ```
@@ -378,7 +377,7 @@ Endpoint: `/configuration/deleteEntry`
 
 Parameter|	Type|	Description
 ---|---|---
-apiKey|	String|The requested API key
+apiKey|	Object|The requested API key
 repository|String|Repository name 
 key|String|Specified key name for the key/ value entry 
 
@@ -416,7 +415,7 @@ key|String|Specified key name for the key/ value entry
 ## readEntry
 
 This method enables to get a specific entry. 
-By default it will return the latest version of the key unless specific version was requested. 
+By default, it will return the latest version of the key unless specific version was requested. 
 
 Allowed roles: `Owner` or `Admin` or `Member`.
 
@@ -426,16 +425,16 @@ Endpoint: `/configuration/readEntry`
 
 Parameter|	Type|	Description
 ---|---|---
-apiKey|	String|The requested API key
+apiKey|	Object|The requested API key
 repository|String|Repository name 
 key|String|Specified key name for the key/ value entry 
-version `optional` |int|Specific version of the key
+version `optional` |Integer|Specific version of the key
 
 **Response Parameters**
 
 Parameter|	Type|	Description
 ---|---|---
-value|Json|Specified value for the key/ value entry 
+value|JsonNode|Specified value for the key/ value entry 
 key|String|Specified key name for the key/ value entry 
 
 <details>
@@ -479,7 +478,7 @@ key|String|Specified key name for the key/ value entry
 ## readList
 
 This method enables to get all entries for the required Repository.
-By default it will return the latest version of the keys unless specific version was requested, in such case only keys with the requested version will be returned.
+By default, it will return the latest version of the keys unless specific version was requested, in such case only keys with the requested version will be returned.
 
 Allowed roles: `Owner` or `Admin` or `Member`.
 
@@ -489,16 +488,16 @@ Endpoint: `/configuration/readList`
 
 Parameter|	Type|	Description
 ---|---|---
-apiKey|	String|The requested API key
+apiKey|	Object|The requested API key
 repository|String|Repository name 
-version `optional` |int|Specific version of the keys
+version `optional` |Integer|Specific version of the keys
 
 
 **Response Parameters**
 
 Parameter|	Type|	Description
 ---|---|---
-entries|Json[]|List of all key/value entries in the repository (Array of Json)
+JsonNode|Json[]|List of all key/value entries in the repository (Array of Json)
 
 <details>
 
@@ -553,14 +552,14 @@ Endpoint: `/configuration/readEntryHistory`
 
 Parameter|	Type|	Description
 ---|---|---
-apiKey|	String|The requested API key
+apiKey|	Object|The requested API key
 repository|String|Repository name 
 
 **Response Parameters**
 
 Parameter|	Type|	Description
 ---|---|---
-entries|Json[]|List of all key/value entries in the repository (Array of Json)
+JsonNode|Json[]|List of all key/value entries in the repository (Array of Json)
 
 <details>
 
@@ -648,7 +647,7 @@ The below error message are common for the configuration service API.
 
 Code|Message|Description
 ---|---|---
-500|`Token verification failed`| invalid Token
+500|`Token verification failed`| invalid Token (API key)
 500|`Permission denied`| invalid permission level for the specified API key
 500|`Please specify 'apiKey'`| required field is missed
 500|`Please specify 'repository'`| required field is missed
@@ -657,6 +656,4 @@ Code|Message|Description
 500|`Repository 'REPO-NAME' key 'KEY-NAME' already exists`|specified key already exists in the particular repository
 500|`Repository 'REPO-NAME' key 'KEY-NAME' not found`|specified key doesn't exist in the particular repository either specified repository doesn't exist
 500|`Key 'KEY-NAME' version '999999' not found`|specified version number doesn't exist in the particular repository (applied only for `readEntry` method)
-500|`Failed to decode data on message q=/configuration/readEntry`| version filed isn't the `int` datatype
-500|`Failed to decode data on message q=/configuration/readList`| version filed isn't the `int` datatype
-
+500|`Failed to decode data on message q=/configuration/readEntry` / `Failed to decode data on message q=/configuration/readList`| version filed isn't the `int` datatype
