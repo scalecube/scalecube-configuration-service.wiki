@@ -553,7 +553,8 @@ Endpoint: `/configuration/readEntryHistory`
 Parameter|	Type|	Description
 ---|---|---
 apiKey|	Object|The requested API key
-repository|String|Repository name 
+repository|String|Repository name
+key|String|Specified key name for the key/ value entry 
 
 **Response Parameters**
 
@@ -569,7 +570,7 @@ JsonNode|Json[]|List of all key/value entries in the repository (Array of Json)
 
 ```javascript
 {
-	"q":"/configuration/readList",
+	"q":"/configuration/readEntryHistory",
 	"sid": 1,
 	"d":{
                  "apiKey": "API-KEY",
@@ -581,7 +582,7 @@ JsonNode|Json[]|List of all key/value entries in the repository (Array of Json)
 **Success Response**
 ```javascript
 {
-	"q":"/configuration/readList",
+	"q":"/configuration/readEntryHistory",
 	"sid":1,
 	"d":[{
 	"version": 1,
