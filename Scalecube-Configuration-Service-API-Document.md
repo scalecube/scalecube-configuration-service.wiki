@@ -125,7 +125,7 @@ sig|Description
 2|Stream closed with failure
 3|Stream was cancelled (closed) due to the consumer request
 
-**RSocket **
+**RSocket**
 
 Request / Response / Failure structure are very close to WebSockets
  
