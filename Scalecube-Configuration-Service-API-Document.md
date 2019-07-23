@@ -30,7 +30,7 @@ Within the `valid JSON` please be aware that:
 * System ignores any additional parameter that was sent on request body but was not specified in this document.
 * In case of the same multiple parameters (keys) sent with different values, the system will always use the last value provided.
 
-**Sandbox**
+### **Sandbox**
 * Navigate to [Scalecube Sandbox](http://scalecube.io/api-sandbox/app/index.html)
 * Set the transport (connection protocol) to be used for (RSocket either WebSocket)
 * Click on the Settings button then set Sandbox endpoint which is referred to related transport: 
@@ -44,7 +44,7 @@ How to connect via **HTTP** will be listed below
 
 <details><summary><a name="GeneralSpecs"></a><b>General Specifications</b></summary>
 
-**WebSockets**
+### **WebSockets**
 
 **Request Parameters**  
 
@@ -125,7 +125,7 @@ sig|Description
 2|Stream closed with failure
 3|Stream was cancelled (closed) due to the consumer request
 
-**RSocket**
+### **RSocket**
 
 Request / Response / Failure structure are very close to WebSockets
  
@@ -163,7 +163,7 @@ Request / Response / Failure structure are very close to WebSockets
 }
 ```
 
-**HTTP**
+### **HTTP**
 
 All the connectivity is done via HTTP`S`.
 Below is to be set for using this protocol properly:
