@@ -266,7 +266,7 @@ Parameter|	Type|	Description
 apiKey|	Object|The requested API key
 repository|String|Repository name 
 key|String|Specified key name for the key/ value entry 
-value|JsonNode|Specified value for the key/ value entry 
+value|Json|Specified value for the key/ value entry. Note, this can be an array of Json
 
 **Response Parameters**
 
@@ -325,7 +325,7 @@ Parameter|	Type|	Description
 apiKey|	String|The requested API key
 repository|String|Repository name 
 key|String|Specified key name for the key/ value entry 
-value|JsonNode|Specified value for the key/ value entry 
+value|Json|Specified value for the key/ value entry. Note, this can be an array of Json 
 
 **Response Parameters**
 
@@ -434,7 +434,7 @@ version `optional` |Integer|Specific version of the key
 
 Parameter|	Type|	Description
 ---|---|---
-value|JsonNode|Specified value for the key/ value entry 
+value|Json|Specified value for the key/ value entry. Note, this can be an array of Json 
 key|String|Specified key name for the key/ value entry 
 
 <details>
@@ -497,7 +497,7 @@ version `optional` |Integer|Specific version of the keys
 
 Parameter|	Type|	Description
 ---|---|---
-JsonNode|Json[]|List of all key/value entries in the repository (Array of Json)
+JsonArray|Json[]|List of all key/value entries in the repository (Array of Json)
 
 <details>
 
@@ -560,7 +560,7 @@ key|String|Specified key name for the key/ value entry
 
 Parameter|	Type|	Description
 ---|---|---
-JsonNode|Json[]|List of all key/value entries in the repository (Array of Json)
+JsonArray|Json[]|List of all key/value entries in the repository (Array of Json)
 
 <details>
 
