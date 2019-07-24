@@ -219,7 +219,7 @@ Endpoint: `/configuration/createRepository`
 
 Parameter|Type|Description
 ---|---|---
-apiKey|	Object|The requested API key
+apiKey|	String|The requested API key
 repository|String|Repository name 
 
 
@@ -263,7 +263,7 @@ Endpoint: `/configuration/createEntry`
 
 Parameter|	Type|	Description
 ---|---|---
-apiKey|	Object|The requested API key
+apiKey|	String|The requested API key
 repository|String|Repository name 
 key|String|Specified key name for the key/ value entry 
 value|Json|Specified value for the key/ value entry. Note, this can be an array of Json
@@ -377,7 +377,7 @@ Endpoint: `/configuration/deleteEntry`
 
 Parameter|	Type|	Description
 ---|---|---
-apiKey|	Object|The requested API key
+apiKey|	String|The requested API key
 repository|String|Repository name 
 key|String|Specified key name for the key/ value entry 
 
@@ -425,7 +425,7 @@ Endpoint: `/configuration/readEntry`
 
 Parameter|	Type|	Description
 ---|---|---
-apiKey|	Object|The requested API key
+apiKey|	String|The requested API key
 repository|String|Repository name 
 key|String|Specified key name for the key/ value entry 
 version `optional` |Integer|Specific version of the key
@@ -488,7 +488,7 @@ Endpoint: `/configuration/readList`
 
 Parameter|	Type|	Description
 ---|---|---
-apiKey|	Object|The requested API key
+apiKey|	String|The requested API key
 repository|String|Repository name 
 version `optional` |Integer|Specific version of the keys
 
@@ -552,7 +552,7 @@ Endpoint: `/configuration/readEntryHistory`
 
 Parameter|	Type|	Description
 ---|---|---
-apiKey|	Object|The requested API key
+apiKey|	String|The requested API key
 repository|String|Repository name
 key|String|Specified key name for the key/ value entry 
 
