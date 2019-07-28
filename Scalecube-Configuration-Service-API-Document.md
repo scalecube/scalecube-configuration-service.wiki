@@ -490,7 +490,7 @@ Parameter|	Type|	Description
 ---|---|---
 apiKey|	String|The requested API key
 repository|String|Repository name 
-version `optional` |Integer|Specific version of the keys
+version `optional` |Integer|Specific version of the keys (only if specific version is required). If empty the latest version of each key is returned. 
 
 
 **Response Parameters**
@@ -512,7 +512,6 @@ JsonArray|Json[]|List of all key/value entries in the repository (Array of Json)
 	"d":{
                  "apiKey": "API-KEY",
                  "repository": "REPO-NAME"
-                 "version": 3
         }
 }
 ```
@@ -522,21 +521,22 @@ JsonArray|Json[]|List of all key/value entries in the repository (Array of Json)
 {
 	"q":"/configuration/readList",
 	"sid":1,
-	"d":[{
-	"value": {
-		"XAU": "gold-3"
-	},
-	"key": "Gold"
-}, {
-	"value": {
-		"BTC": {
-			"bitcoin": "BTC-3"
+	"d":[
+		{
+			"value": {
+				"value": 11,
+				"text": "text11"
+			},
+			"key": "Key2"
+		},
+		{
+			"value": {
+				"value": 3,
+				"text": "text3"
+			},
+			"key": "Key1"
 		}
-	},
-	"key": "Crypto"
-}]
-             }
-    }
+	]
 }
 ```
 </details>
@@ -584,59 +584,29 @@ JsonArray|Json[]|List of all key/value entries in the repository (Array of Json)
 {
 	"q":"/configuration/readEntryHistory",
 	"sid":1,
-	"d":[{
-	"version": 1,
-	"value": {
-		"BTC": "some-instrument-1"
-	}
-}, {
-	"version": 2,
-	"value": {
-		"BTC": {
-			"bitcoin": "BTC-3"
-		}
-}, {
-	"version": 3,
-	"value": {
-		"BTC": {
-			"bitcoin": "BTC-3",
-                        "symbol": "BTC"
-		}
-}, {
-	"version": 4,
-	"value": {
-		"BTC": {
-			"brokerOrderId": "BTC-3",
-                        "symbol": "BTC",
-                        "quotedCurrency": 
-		}
-}, {
-	"version": 5,
-	"value": {
-	                "quoteCurrency": "USD",
-	                "quantityPrecision": 9,
-	                "symbol": "BTCUSD",
-	                "pricePrecision": 10,
-	                "minQuantity": 0.000001,
-	                "calendarId": "C1",
-	                "maxQuantity": 500,
-	                "instrumentDescription": "Bitcoin vs USD"
-}
-}, {
-	                "version": 6,
-	                "value": {
-	                "quoteCurrency": "USD",
-	                "quantityPrecision": 9,
-	                "symbol": "BTCUSD",
-	                "pricePrecision": 10,
-	                "minQuantity": 0.000001,
-	                "calendarId": "C1",
-	                "maxQuantity": 500,
-	                "instrumentDescription": "Bitcoin vs USD",
-	                "status": "Active"
-}
-}]
-
+	"d":[
+			{
+				"version": 1,
+				"value": {
+					"value": 1,
+					"text": "text1"
+				}
+			},
+			{
+				"version": 2,
+				"value": {
+					"value": 2,
+					"text": "text2"
+				}
+			},
+			{
+				"version": 3,
+				"value": {
+					"value": 3,
+					"text": "text3"
+				}
+			}
+		]
 }
 ```
 </details>
